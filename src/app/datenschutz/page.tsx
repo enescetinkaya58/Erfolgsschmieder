@@ -297,7 +297,7 @@ Telefon: 030 1210 8372
               </p>
             </section>
 
-            <p className="text-sm text-gray-400 mt-12">
+            <p className="text-sm text-gray-500 mt-12">
               Stand: April 2026
             </p>
           </div>

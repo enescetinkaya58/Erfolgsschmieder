@@ -76,7 +76,7 @@ export default function Prozess() {
             Jetzt Schritt 1 machen
             <ArrowRightIcon className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
           </a>
-          <p className="mt-3 text-xs text-gray-400">
+          <p className="mt-3 text-xs text-gray-500">
             Kostenlos &middot; Unverbindlich &middot; In 2 Minuten ausgefüllt
           </p>
         </div>

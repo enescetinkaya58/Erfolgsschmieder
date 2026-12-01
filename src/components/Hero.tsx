@@ -39,7 +39,7 @@ export default function Hero() {
               </a>
             </div>
 
-            <p className="mt-4 text-xs text-gray-400 text-center lg:text-left">
+            <p className="mt-4 text-xs text-gray-500 text-center lg:text-left">
               Unverbindlich &middot; Kostenlos &middot; Dauert nur 15 Minuten
             </p>
 
@@ -105,7 +105,7 @@ export default function Hero() {
                   &ldquo;In 3 Monaten mehr bewegt als unsere letzte Beratung in
                   einem Jahr.&rdquo;
                 </p>
-                <p className="mt-2 text-xs text-gray-400">
+                <p className="mt-2 text-xs text-gray-500">
                   Geschäftsführung, Emsal Gruppe
                 </p>
               </div>
