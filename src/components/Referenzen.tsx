@@ -25,7 +25,7 @@ const testimonials = [
 const stats = [
   { value: "2017", label: "Unternehmer seit" },
   { value: "5,0", label: "Google Bewertung" },
-  { value: "8+", label: "bekannte Kundenunternehmen" },
+  { value: "50+", label: "Großunternehmen zum Erfolg geführt" },
   { value: "360°", label: "Beratungsansatz" },
 ];
 
