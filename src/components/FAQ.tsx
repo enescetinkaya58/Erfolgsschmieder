@@ -65,6 +65,7 @@ export default function FAQ() {
               className="bg-white rounded-2xl border border-gray-100 overflow-hidden transition-shadow hover:shadow-sm"
             >
               <button
+                aria-expanded={openIndex === i}
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
                 className="w-full flex items-center justify-between p-6 text-left cursor-pointer"
               >

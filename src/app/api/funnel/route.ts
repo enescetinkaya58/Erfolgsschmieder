@@ -35,9 +35,54 @@ const PATH_LABELS: Record<string, string> = {
   scaling: "Skalieren",
 };
 
+const esc = (v: unknown) =>
+  String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c] as string));
+
+const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
+const str = (v: unknown, max: number) => (typeof v === "string" && v.length <= max ? v.trim() : null);
+
+// Eingaben prüfen: ohne gültige Mailadresse und Grenzen darf niemand über dieses Formular Mails in Enes' Namen auslösen.
+function validate(body: unknown) {
+  const b = body as { answers?: unknown; contact?: Record<string, unknown>; path?: unknown; consent?: { given_at?: unknown } } | null;
+  if (!b || typeof b !== "object" || !b.contact || typeof b.contact !== "object") return null;
+  const name = str(b.contact.name, 120);
+  const email = str(b.contact.email, 200);
+  if (!name || !email || !EMAIL_RE.test(email)) return null;
+  const opt = (k: string, max: number) => (b.contact![k] == null || b.contact![k] === "" ? "" : str(b.contact![k], max));
+  const unternehmen = opt("unternehmen", 160), telefon = opt("telefon", 60), nachricht = opt("nachricht", 3000);
+  if (unternehmen === null || telefon === null || nachricht === null) return null;
+  if (!b.answers || typeof b.answers !== "object" || Array.isArray(b.answers)) return null;
+  const entries = Object.entries(b.answers as Record<string, unknown>);
+  if (entries.length > 30) return null;
+  const answers: Record<string, string[]> = {};
+  for (const [k, v] of entries) {
+    if (!/^[\w-]{1,40}$/.test(k) || !Array.isArray(v) || v.length > 30 || v.some((x) => typeof x !== "string" || x.length > 300)) return null;
+    answers[k] = v as string[];
+  }
+  const path = typeof b.path === "string" && b.path in PATH_LABELS ? b.path : undefined;
+  const given = b.consent?.given_at;
+  const consent = typeof given === "string" && !isNaN(Date.parse(given)) ? { given_at: given } : undefined;
+  return { answers, path, consent, contact: { name, email, unternehmen, telefon, nachricht } };
+}
+
+// shortcut: Zähler pro Serverless-Instanz im Speicher (nicht geteilt zwischen Instanzen), bei Bedarf auf Upstash/Redis umstellen.
+const hits = new Map<string, number[]>();
+function limited(ip: string) {
+  const now = Date.now(), win = 10 * 60 * 1000;
+  const list = (hits.get(ip) || []).filter((t) => now - t < win);
+  list.push(now);
+  hits.set(ip, list);
+  if (hits.size > 5000) hits.clear();
+  return list.length > 5;
+}
+
 export async function POST(req: Request) {
   try {
-    const { answers, contact, path, consent } = await req.json();
+    const ip = (req.headers.get("x-forwarded-for") || "unbekannt").split(",")[0].trim();
+    if (limited(ip)) return NextResponse.json({ error: "Zu viele Anfragen. Bitte später erneut versuchen." }, { status: 429 });
+    const parsed = validate(await req.json().catch(() => null));
+    if (!parsed) return NextResponse.json({ error: "Ungültige Eingabe." }, { status: 400 });
+    const { answers, contact, path, consent } = parsed;
 
     // Pfad und Consent als Meta-Properties in funnel_answers speichern
     // (jsonb erlaubt schemalose Erweiterung – alte Leads bleiben gültig)
@@ -66,7 +111,7 @@ export async function POST(req: Request) {
 
     if (dbError) {
       console.error("DB error:", dbError);
-      return NextResponse.json({ error: dbError.message }, { status: 500 });
+      return NextResponse.json({ error: "Interner Fehler" }, { status: 500 });
     }
 
     // 2. Admin-Benachrichtigung an Enes
@@ -76,7 +121,7 @@ export async function POST(req: Request) {
         ([key, values]) =>
           `<tr>
             <td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;vertical-align:top;">${labelForKey(key)}</td>
-            <td style="padding:8px 12px;border-bottom:1px solid #eee;">${(values as string[]).join(", ")}</td>
+            <td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc((values as string[]).join(", "))}</td>
           </tr>`
       )
       .join("");
@@ -99,11 +144,11 @@ export async function POST(req: Request) {
         <div style="background:#fff;padding:24px;border:1px solid #eee;">
           <h2 style="color:#006039;font-size:16px;margin:0 0 16px;">Kontaktdaten</h2>
           <table style="width:100%;border-collapse:collapse;">
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Name</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${contact.name}</td></tr>
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Unternehmen</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${contact.unternehmen || "–"}</td></tr>
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">E-Mail</td><td style="padding:8px 12px;border-bottom:1px solid #eee;"><a href="mailto:${contact.email}">${contact.email}</a></td></tr>
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Telefon</td><td style="padding:8px 12px;border-bottom:1px solid #eee;"><a href="tel:${contact.telefon}">${contact.telefon}</a></td></tr>
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Nachricht</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${contact.nachricht || "–"}</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Name</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc(contact.name)}</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Unternehmen</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc(contact.unternehmen || "–")}</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">E-Mail</td><td style="padding:8px 12px;border-bottom:1px solid #eee;"><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Telefon</td><td style="padding:8px 12px;border-bottom:1px solid #eee;"><a href="tel:${esc(contact.telefon)}">${esc(contact.telefon)}</a></td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Nachricht</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc(contact.nachricht || "–")}</td></tr>
             ${consentRowHtml}
           </table>
           <h2 style="color:#006039;font-size:16px;margin:24px 0 16px;">Funnel-Antworten</h2>
@@ -140,7 +185,7 @@ export async function POST(req: Request) {
       // HTML-Version mit Zeilenumbrüchen
       const bodyHtml = agentResponse.body
         .split("\n")
-        .map((line) => `<p style="margin:0 0 12px;line-height:1.6;color:#333;">${line || "&nbsp;"}</p>`)
+        .map((line) => `<p style="margin:0 0 12px;line-height:1.6;color:#333;">${esc(line) || "&nbsp;"}</p>`)
         .join("");
 
       const leadEmailHtml = `

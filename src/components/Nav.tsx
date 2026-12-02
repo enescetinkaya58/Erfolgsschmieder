@@ -60,6 +60,7 @@ export default function Nav() {
             onClick={() => setOpen(!open)}
             className="md:hidden flex flex-col gap-1.5 p-2"
             aria-label="Menü"
+            aria-expanded={open}
           >
             <span
               className={`block w-6 h-0.5 transition-all bg-brand-dark ${open ? "rotate-45 translate-y-2" : ""}`}

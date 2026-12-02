@@ -81,7 +81,7 @@ export default function Referenzen() {
                   <p className="text-sm font-semibold text-brand-dark">
                     {t.name}
                   </p>
-                  <p className="text-xs text-gray-400">{t.company}</p>
+                  <p className="text-xs text-gray-500">{t.company}</p>
                 </div>
               </div>
             </div>
