@@ -64,7 +64,7 @@ export default function CTA() {
             </p>
 
             <div className="mt-10 pt-8 border-t border-white/10 flex flex-wrap items-center justify-center gap-6 text-sm text-gray-500">
-              <span>Frohnauer Str. 3, 13467 Berlin</span>
+              <span>Spielhagenstraße 7, 10585 Berlin</span>
               <span className="hidden sm:inline">&middot;</span>
               <a
                 href="tel:03012108372"

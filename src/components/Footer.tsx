@@ -67,7 +67,7 @@ export default function Footer() {
             </h4>
             <ul className="space-y-3 text-sm text-gray-400">
               <li>CTN Immobilien und Versicherung GmbH</li>
-              <li>Frohnauer Str. 3, 13467 Berlin</li>
+              <li>Spielhagenstraße 7, 10585 Berlin</li>
               <li>
                 <a href="tel:03012108372" className="hover:text-white transition-colors">
                   Tel: 030 1210 8372
