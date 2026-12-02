@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, type Variants } from "motion/react";
+import { AnimatePresence, MotionConfig, motion, type Variants } from "motion/react";
 import { ProgressBar } from "@/components/funnel/ProgressBar";
 
 const slideVariants: Variants = {
@@ -78,16 +78,16 @@ export default function FunnelPage() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-brand-dark flex items-center justify-center px-6">
+      <div className="on-dark min-h-screen bg-brand-dark flex items-center justify-center px-6">
         <motion.div
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, ease: "easeOut" }}
           className="text-center max-w-lg"
         >
-          <div className="w-24 h-24 mx-auto rounded-full bg-accent/20 flex items-center justify-center mb-8">
+          <div className="w-24 h-24 mx-auto rounded-full bg-white/10 flex items-center justify-center mb-8">
             <svg
-              className="w-12 h-12 text-accent"
+              className="w-12 h-12 text-accent-light"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -101,16 +101,16 @@ export default function FunnelPage() {
               />
             </svg>
           </div>
-          <h2 className="font-serif text-3xl lg:text-4xl font-bold text-white">
+          <h2 className="text-4xl lg:text-5xl text-white">
             Vielen Dank für Ihre Anfrage!
           </h2>
-          <p className="mt-4 text-gray-400 leading-relaxed text-lg">
+          <p className="mt-4 text-soft leading-relaxed text-lg">
             Wir haben Ihre Angaben erhalten und melden uns innerhalb von 24
             Stunden persönlich bei Ihnen.
           </p>
           <Link
             href="/"
-            className="mt-10 inline-flex items-center justify-center px-8 py-4 text-sm font-bold text-brand-dark bg-accent hover:bg-accent-light rounded-xl transition-colors"
+            className="mt-10 inline-flex items-center justify-center px-8 py-4 text-sm font-bold text-brand-dark bg-accent-light hover:bg-white rounded-md transition-colors"
           >
             Zurück zur Startseite
           </Link>
@@ -134,7 +134,8 @@ export default function FunnelPage() {
     view.kind === "question" ? `q-${view.question.key}` : "contact";
 
   return (
-    <div className="min-h-screen bg-brand-dark flex flex-col">
+    <MotionConfig reducedMotion="user">
+    <div className="on-dark min-h-screen bg-brand-dark flex flex-col">
       <ProgressBar progress={progress} label={stepLabel} />
 
       <div className="flex-1 flex items-center">
@@ -163,7 +164,7 @@ export default function FunnelPage() {
                     {canGoBack && (
                       <button
                         onClick={goBack}
-                        className="inline-flex items-center justify-center px-6 py-4 text-sm font-medium text-gray-400 hover:text-white border border-white/10 hover:border-white/20 rounded-xl transition-colors"
+                        className="inline-flex items-center justify-center px-6 py-4 text-sm font-medium text-soft hover:text-white border border-white/10 hover:border-white/20 rounded-md transition-colors"
                       >
                         Zurück
                       </button>
@@ -173,10 +174,10 @@ export default function FunnelPage() {
                       disabled={!canAdvance}
                       whileHover={canAdvance ? { scale: 1.02 } : undefined}
                       whileTap={canAdvance ? { scale: 0.98 } : undefined}
-                      className={`inline-flex items-center justify-center px-10 py-4 text-sm font-bold rounded-xl transition-colors ${
+                      className={`inline-flex items-center justify-center px-10 py-4 text-sm font-bold rounded-md transition-colors ${
                         canAdvance
-                          ? "bg-accent text-brand-dark hover:bg-accent-light cursor-pointer"
-                          : "bg-accent/30 text-brand-dark/60 cursor-not-allowed"
+                          ? "bg-accent-light text-brand-dark hover:bg-white cursor-pointer"
+                          : "bg-white/15 text-soft cursor-not-allowed"
                       }`}
                     >
                       Weiter
@@ -199,5 +200,6 @@ export default function FunnelPage() {
         </div>
       </div>
     </div>
+    </MotionConfig>
   );
 }

@@ -8,7 +8,7 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Referenzen",
-  description: "Unternehmen, mit denen wir zusammenarbeiten, und was sie über die Zusammenarbeit mit der CTN Schmiede sagen.",
+  description: "Unternehmen, mit denen wir zusammenarbeiten, und was sie über die Zusammenarbeit mit 360 Wealth & Performance sagen.",
   path: "/referenzen",
   image: "/bilder/barren.webp",
 });
@@ -19,8 +19,8 @@ export default function ReferenzenSeite() {
       <Nav />
       <main id="inhalt">
         <PageHero label="Referenzen" title="Ergebnisse statt Versprechen" text="Einige der Unternehmen, mit denen wir arbeiten." image="/bilder/barren.webp" alt="Gestapelte Kupferbarren auf grünem Untergrund als Sinnbild für solide Ergebnisse" />
-        <section className="py-20 bg-white">
-          <div className="max-w-7xl mx-auto px-6 lg:px-8">
+        <section className="py-24 bg-white">
+          <div className="wrap">
             <Heading label="Kunden" title="Unternehmen, die uns vertrauen" />
             <div className="mt-12"><Logos /></div>
           </div>

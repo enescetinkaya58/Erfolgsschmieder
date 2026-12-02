@@ -1,6 +1,9 @@
 import Image from "next/image";
 import { CheckIcon } from "./icons";
+import { Heading } from "./Bausteine";
+import { SITE } from "@/lib/site";
 
+// Aussagen aus der bisherigen Seite übernommen; Belege stehen aus (docs/OFFENE-BELEGE.md).
 const credentials = [
   "Gründer & Geschäftsführer der CTN GmbH",
   "Seit 2017 unternehmerisch tätig – Versicherung, Vertrieb & Beratung",
@@ -26,152 +29,89 @@ const team = [
   },
 ];
 
+const stat = "text-center flex-1";
+
 export default function AboutEmre() {
   return (
-    <section id="ueber-uns" className="py-20 lg:py-28 bg-surface">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8">
-        {/* Section heading */}
-        <div className="max-w-3xl text-center mx-auto mb-16">
-          <p className="text-brand font-semibold tracking-widest uppercase text-sm mb-3">
-            Über uns
-          </p>
-          <h2 className="font-serif text-3xl lg:text-5xl font-bold tracking-tight text-brand-dark">
-            Die Menschen hinter CTN Schmiede
-          </h2>
-          <p className="mt-4 text-lg text-gray-500">
-            Erfahrene Unternehmer, Coaches und Experten – vereint durch eine
-            gemeinsame Mission: Ihren Erfolg.
-          </p>
-        </div>
+    <section id="ueber-uns" className="py-24 lg:py-32 bg-surface">
+      <div className="wrap">
+        <Heading
+          label="Über uns"
+          title={`Die Menschen hinter ${SITE.name}`}
+          text="Erfahrene Unternehmer, Coaches und Experten – vereint durch eine gemeinsame Mission: Ihren Erfolg."
+        />
 
-        {/* Emre – Gründerprofil */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center">
-          {/* Foto */}
-          <div className="relative">
-            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-xl">
+        <div className="mt-20 grid lg:grid-cols-2 gap-16 items-center">
+          <div className="relative reveal">
+            <div className="relative aspect-[4/5] rounded-lg overflow-hidden">
               <Image
                 src="/bilder/gruender.webp"
-                alt="Emre Enes Cetinkaya – Gründer der CTN Schmiede Berlin"
+                alt={`Emre Enes Cetinkaya, Gründer von ${SITE.name}`}
                 fill
                 className="object-cover object-top"
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
-            {/* Stats overlay */}
-            <div className="absolute -bottom-5 left-6 right-6 bg-brand-dark rounded-2xl p-5 flex items-center justify-around text-center shadow-xl">
-              <div>
-                <p className="text-2xl font-bold text-accent-light">2017</p>
-                <p className="text-xs text-gray-300 mt-1">Unternehmer seit</p>
-              </div>
-              <div className="w-px h-10 bg-white/10" />
-              <div>
-                <p className="text-2xl font-bold text-accent-light">2021</p>
-                <p className="text-xs text-gray-300 mt-1">CTN GmbH gegründet</p>
-              </div>
-              <div className="w-px h-10 bg-white/10" />
-              <div>
-                <p className="text-2xl font-bold text-accent-light">5,0</p>
-                <p className="text-xs text-gray-300 mt-1">Google Rating</p>
-              </div>
+            <div className="on-dark absolute -bottom-6 left-5 right-5 bg-brand rounded-lg p-5 flex items-center shadow-xl">
+              <div className={stat}><p className="serif text-3xl text-accent-light">2017</p><p className="text-xs text-soft mt-1">Unternehmer seit</p></div>
+              <div className="w-px h-10 bg-white/20" />
+              <div className={stat}><p className="serif text-3xl text-accent-light">2021</p><p className="text-xs text-soft mt-1">CTN GmbH gegründet</p></div>
+              <div className="w-px h-10 bg-white/20" />
+              <div className={stat}><p className="serif text-3xl text-accent-light">5,0</p><p className="text-xs text-soft mt-1">Google Rating</p></div>
             </div>
           </div>
 
-          {/* Text */}
-          <div>
-            <p className="text-accent font-semibold tracking-widest uppercase text-sm mb-3">
-              Gründer & Geschäftsführer
-            </p>
-            <h3 className="font-serif text-3xl lg:text-4xl font-bold text-brand-dark tracking-tight leading-tight">
-              Emre Enes Cetinkaya
-            </h3>
-            <p className="mt-2 text-brand font-medium">
-              CTN Schmiede Berlin
-            </p>
+          <div className="reveal">
+            <p className="eyebrow">Gründer & Geschäftsführer</p>
+            <h3 className="mt-4 text-4xl lg:text-5xl text-brand leading-tight">Emre Enes Cetinkaya</h3>
+            <p className="mt-2 text-accent-ink font-medium">{SITE.name}</p>
 
-            <div className="mt-8 space-y-4 text-gray-600 leading-relaxed">
+            <div className="mt-8 space-y-4 text-muted leading-relaxed">
               <p>
-                Ich weiß, wie es sich anfühlt, ein Unternehmen aufzubauen und
-                gleichzeitig das Gefühl zu haben, auf der Stelle zu treten.
-                Nicht, weil ich es in einem Lehrbuch gelesen habe &ndash;
-                sondern weil ich es selbst erlebt habe.
+                Ich weiß, wie es sich anfühlt, ein Unternehmen aufzubauen und gleichzeitig das Gefühl zu haben, auf der Stelle zu treten.
+                Nicht, weil ich es in einem Lehrbuch gelesen habe &ndash; sondern weil ich es selbst erlebt habe.
               </p>
               <p>
-                Seit 2017 bin ich als Unternehmer in Berlin aktiv. Mit der
-                Gründung der CTN GmbH habe ich ein Unternehmen aufgebaut, das
-                heute in den Bereichen Unternehmensberatung, Versicherung,
-                Immobilien und erneuerbare Energien tätig ist. Auf diesem Weg
-                habe ich jede Hürde selbst gemeistert, die unsere Kunden heute
-                beschreiben.
+                Seit 2017 bin ich als Unternehmer in Berlin aktiv. Mit der Gründung der CTN GmbH habe ich ein Unternehmen aufgebaut,
+                das heute in den Bereichen Unternehmensberatung, Versicherung, Immobilien und erneuerbare Energien tätig ist.
+                Auf diesem Weg habe ich jede Hürde selbst gemeistert, die unsere Kunden heute beschreiben.
               </p>
               <p>
-                Die CTN Schmiede ist aus einer einfachen Überzeugung entstanden:
-                Unternehmer brauchen keine PowerPoint-Berater, die analysieren
-                und dann verschwinden. Sie brauchen jemanden, der{" "}
-                <span className="text-brand-dark font-semibold">
-                  mit anpackt
-                </span>
-                , der die Sprache des Mittelstands spricht und der Ergebnisse
-                liefert &ndash; nicht Berichte.
+                {SITE.name} ist aus einer einfachen Überzeugung entstanden: Unternehmer brauchen keine PowerPoint-Berater, die analysieren
+                und dann verschwinden. Sie brauchen jemanden, der <span className="text-brand font-semibold">mit anpackt</span>,
+                der die Sprache des Mittelstands spricht und der Ergebnisse liefert &ndash; nicht Berichte.
               </p>
               <p>
-                Gemeinsam mit meinem Team aus Strategieberatern,
-                Business-Coaches und Steuerexperten begleite ich Unternehmer
-                dabei, aus Stagnation echtes Wachstum zu machen. Persönlich,
-                direkt und auf Augenhöhe.
+                Gemeinsam mit meinem Team aus Strategieberatern, Business-Coaches und Steuerexperten begleite ich Unternehmer dabei,
+                aus Stagnation echtes Wachstum zu machen. Persönlich, direkt und auf Augenhöhe.
               </p>
             </div>
 
             <ul className="mt-8 space-y-3">
               {credentials.map((c) => (
                 <li key={c} className="flex items-start gap-3">
-                  <div className="w-5 h-5 rounded-full bg-accent/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <CheckIcon className="w-3 h-3 text-accent-dark" />
-                  </div>
-                  <span className="text-sm text-brand-dark font-medium">
-                    {c}
+                  <span className="w-5 h-5 rounded-full border border-accent text-accent-ink flex items-center justify-center shrink-0 mt-0.5">
+                    <CheckIcon className="w-3 h-3" />
                   </span>
+                  <span className="text-[0.95rem] text-ink">{c}</span>
                 </li>
               ))}
             </ul>
           </div>
         </div>
 
-        {/* Team-Mitglieder */}
-        <div className="mt-28">
-          <div className="text-center mb-12">
-            <p className="text-accent font-semibold tracking-widest uppercase text-sm mb-3">
-              Unser Team
-            </p>
-            <h3 className="font-serif text-2xl lg:text-3xl font-bold text-brand-dark tracking-tight">
-              Die Experten an Ihrer Seite
-            </h3>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <div className="mt-32">
+          <Heading label="Unser Team" title="Die Experten an Ihrer Seite" />
+          <div className="mt-14 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {team.map((member) => (
-              <div
-                key={member.name}
-                className="bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition-shadow"
-              >
+              <div key={member.name} className="reveal bg-white rounded-lg overflow-hidden border border-line">
                 <div className="aspect-[4/5] relative overflow-hidden">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    className="object-cover object-top"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
+                  <Image src={member.image} alt={member.name} fill className="object-cover object-top" sizes="(max-width: 768px) 100vw, 50vw" />
                 </div>
-                <div className="p-6">
-                  <h4 className="text-lg font-bold text-brand-dark">
-                    {member.name}
-                  </h4>
-                  <p className="text-sm text-brand font-medium mt-1">
-                    {member.role}
-                  </p>
-                  <p className="mt-3 text-sm text-gray-500 leading-relaxed">
-                    {member.description}
-                  </p>
+                <div className="p-7">
+                  <h4 className="serif text-2xl text-brand">{member.name}</h4>
+                  <p className="text-sm text-accent-ink font-medium mt-1">{member.role}</p>
+                  <p className="mt-4 text-[0.95rem] text-muted leading-relaxed">{member.description}</p>
                 </div>
               </div>
             ))}

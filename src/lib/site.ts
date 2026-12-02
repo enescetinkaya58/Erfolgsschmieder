@@ -1,16 +1,37 @@
 import type { Metadata } from "next";
 
+export const OPEN = "[noch offen]";
+/** true, solange ein Rechtsfeld noch nicht eingetragen ist. */
+export const isOpen = (v: string) => v.includes(OPEN);
+
+/*
+ * EINZIGE STELLE für die Rechtsdaten des Betreibers (Impressum, Datenschutz, Footer, Kontakt, JSON-LD).
+ * Alle Felder mit "[noch offen]" müssen vor dem Livegang ersetzt werden (siehe docs/OFFENE-BELEGE.md).
+ * Im Produktionsbuild bricht scripts/check-legal.mjs ab, solange noch ein Platzhalter steht.
+ */
 export const SITE = {
-  name: "CTN Schmiede",
-  url: "https://erfolgsschmieder.de",
-  tel: "030 7095 7015",
+  name: "360 Wealth & Performance",
+  kurz: "360",
+  url: "https://erfolgsschmieder.de", // Domain bleibt
+  tel: "030 7095 7015", // bisherige Nummer, bleibt vorerst
   telHref: "tel:03070957015",
-  email: "info@erfolgsschmieder.de",
-  firma: "CTN Immobilien und Versicherung GmbH",
-  strasse: "Spielhagenstraße 7",
-  plz: "10585",
-  ort: "Berlin",
+  email: "info@erfolgsschmieder.de", // bleibt unverändert
+  firma: "360 Wealth & Performance GmbH",
+  strasse: OPEN,
+  plz: OPEN,
+  ort: OPEN,
+  vertretung: OPEN, // Vertretungsberechtigte(r) Geschäftsführer
+  registergericht: OPEN,
+  registernummer: OPEN,
+  ustId: OPEN,
+  aufsicht: OPEN, // Aufsichtsbehörde / Erlaubnisse / berufsrechtliche Angaben
+  inhaltlichVerantwortlich: OPEN, // Name und Anschrift nach § 18 Abs. 2 MStV
 };
+
+/** Anschrift als Zeilen, z. B. für Footer und Kontakt. */
+export const adresseZeilen = () => [SITE.firma, SITE.strasse, isOpen(SITE.plz) && isOpen(SITE.ort) ? OPEN : `${SITE.plz} ${SITE.ort}`];
+
+export const OG_IMAGE = "/og-360.png";
 
 export const NAV = [
   { href: "/leistungen", label: "Leistungen" },
@@ -231,7 +252,7 @@ export const FAQS = [
     a: "Wir liefern keine Berichte, die in der Schublade verschwinden. Wir packen mit an, setzen gemeinsam um und messen die Ergebnisse.",
   },
   {
-    q: "Für wen ist die CTN Schmiede geeignet?",
+    q: "Für wen ist 360 Wealth & Performance geeignet?",
     a: "Für mittelständische Unternehmer und Geschäftsführer, die wachsen wollen, aber das Gefühl haben, auf der Stelle zu treten. Erfahrung haben wir unter anderem in Gastronomie, Dienstleistung und Energiebranche.",
   },
   {
@@ -273,7 +294,7 @@ export function pageMeta(o: {
   path: string;
   image?: string;
 }): Metadata {
-  const image = o.image ?? "/bilder/hero.webp";
+  const image = o.image ?? OG_IMAGE;
   return {
     title: o.title,
     description: o.description,
@@ -285,7 +306,7 @@ export function pageMeta(o: {
       siteName: SITE.name,
       locale: "de_DE",
       type: "website",
-      images: [{ url: image, width: 1344, height: 752, alt: o.title }],
+      images: [{ url: image, ...(image === OG_IMAGE ? { width: 1200, height: 630 } : { width: 1344, height: 752 }), alt: o.title }],
     },
     twitter: { card: "summary_large_image", title: o.title, description: o.description, images: [image] },
   };

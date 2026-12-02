@@ -1,30 +1,18 @@
 import Image from "next/image";
+import { SITE } from "@/lib/site";
 
-type Variant = "dark" | "light";
-
+// "light" = helle Schrift für dunkle Flächen (Namenskonvention der Dateien)
 export default function BrandLogo({
   variant = "dark",
-  height = 48,
+  kind = "wordmark",
+  height = 40,
 }: {
-  variant?: Variant;
+  variant?: "dark" | "light";
+  kind?: "wordmark" | "mark";
   height?: number;
 }) {
-  const src =
-    variant === "light"
-      ? "/ctn-schmiede-logo-light.svg"
-      : "/ctn-schmiede-logo.svg";
-
-  // Logo aspect ratio = 760 / 220 ≈ 3.4545
-  const width = Math.round(height * (760 / 220));
-
-  return (
-    <Image
-      src={src}
-      alt="CTN Schmiede · Unternehmensberatung Berlin"
-      width={width}
-      height={height}
-      priority
-      className="block"
-    />
-  );
+  const light = variant === "light";
+  const src = kind === "mark" ? (light ? "/360-logo-mark-light.svg" : "/360-logo-mark.svg") : light ? "/360-logo-light.svg" : "/360-logo.svg";
+  const width = kind === "mark" ? height : Math.round(height * (1322 / 256));
+  return <Image src={src} alt={SITE.name} width={width} height={height} priority className="block h-auto" style={{ width, height }} />;
 }

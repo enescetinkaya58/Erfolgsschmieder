@@ -23,7 +23,7 @@ const EMPTY: ContactData = {
 };
 
 const inputClass =
-  "w-full px-5 py-4 rounded-xl bg-white/[0.04] border border-white/10 text-white placeholder-gray-500 focus:border-accent focus:outline-none focus:bg-white/[0.06] transition-colors";
+  "w-full px-5 py-4 rounded-md bg-white/[0.04] border border-white/10 text-white placeholder-gray-400 focus:border-accent-light focus:outline-none focus:bg-white/[0.06] transition-colors";
 
 export function ContactForm({
   onBack,
@@ -57,18 +57,18 @@ export function ContactForm({
     <div className="max-w-xl mx-auto">
       <div className="text-center mb-9">
         <div className="flex justify-center mb-7">
-          <div className="w-24 h-24 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center">
+          <div className="w-24 h-24 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center">
             <QuestionIcon name="user" />
           </div>
         </div>
-        <span className="inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-accent mb-5">
-          <span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />
+        <span className="inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-accent-light mb-5">
+          <span className="w-1 h-1 rounded-full bg-accent-light" aria-hidden="true" />
           Schritt {step} von {total} · Letzter Schritt
         </span>
-        <h1 className="font-serif text-[26px] sm:text-3xl lg:text-4xl font-bold text-white leading-[1.15]">
+        <h1 className="text-[28px] sm:text-4xl lg:text-5xl text-white leading-[1.15]">
           Wie können wir Sie erreichen?
         </h1>
-        <p className="mt-3 text-gray-400">
+        <p className="mt-3 text-soft">
           Wir melden uns innerhalb von 24 Stunden persönlich bei Ihnen.
         </p>
       </div>
@@ -126,17 +126,17 @@ export function ContactForm({
             type="checkbox"
             checked={data.consent}
             onChange={(e) => setData({ ...data, consent: e.target.checked })}
-            className="mt-1 w-5 h-5 rounded border-white/20 bg-white/[0.04] accent-[var(--color-accent)] cursor-pointer shrink-0"
+            className="mt-1 w-5 h-5 rounded border-white/20 bg-white/[0.04] accent-[var(--color-accent-light)] cursor-pointer shrink-0"
             required
           />
-          <span className="text-xs text-gray-400 leading-relaxed">
+          <span className="text-xs text-soft leading-relaxed">
             Ich willige ein, dass meine Angaben zur Bearbeitung meiner Anfrage
             verarbeitet werden. Weitere Informationen finden Sie in unserer{" "}
             <a
               href="/datenschutz"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-accent hover:text-accent-light underline underline-offset-2"
+              className="text-accent-light hover:text-white underline underline-offset-2"
             >
               Datenschutzerklärung
             </a>
@@ -148,7 +148,7 @@ export function ContactForm({
           <button
             type="button"
             onClick={onBack}
-            className="inline-flex items-center justify-center px-6 py-4 text-sm font-medium text-gray-400 hover:text-white border border-white/10 hover:border-white/20 rounded-xl transition-colors"
+            className="inline-flex items-center justify-center px-6 py-4 text-sm font-medium text-soft hover:text-white border border-white/10 hover:border-white/20 rounded-md transition-colors"
           >
             Zurück
           </button>
@@ -157,10 +157,10 @@ export function ContactForm({
             disabled={!canSubmit}
             whileHover={canSubmit ? { scale: 1.01 } : undefined}
             whileTap={canSubmit ? { scale: 0.985 } : undefined}
-            className={`inline-flex items-center justify-center px-8 py-4 text-sm font-bold rounded-xl transition-colors ${
+            className={`inline-flex items-center justify-center px-8 py-4 text-sm font-bold rounded-md transition-colors ${
               canSubmit
-                ? "bg-accent text-brand-dark hover:bg-accent-light cursor-pointer"
-                : "bg-accent/30 text-brand-dark/60 cursor-not-allowed"
+                ? "bg-accent-light text-brand-dark hover:bg-white cursor-pointer"
+                : "bg-white/15 text-soft cursor-not-allowed"
             }`}
           >
             {sending ? "Wird gesendet..." : "Kostenloses Erstgespräch sichern"}

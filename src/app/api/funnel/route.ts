@@ -120,7 +120,7 @@ export async function POST(req: Request) {
       .map(
         ([key, values]) =>
           `<tr>
-            <td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;vertical-align:top;">${labelForKey(key)}</td>
+            <td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#12372b;vertical-align:top;">${labelForKey(key)}</td>
             <td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc((values as string[]).join(", "))}</td>
           </tr>`
       )
@@ -128,30 +128,30 @@ export async function POST(req: Request) {
 
     const pathLabel = path && PATH_LABELS[path] ? PATH_LABELS[path] : null;
     const pathRowHtml = pathLabel
-      ? `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#007a45;vertical-align:top;">Pfad</td><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;">${pathLabel}</td></tr>`
+      ? `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#8a5320;vertical-align:top;">Pfad</td><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;">${pathLabel}</td></tr>`
       : "";
 
     const consentRowHtml = consent?.given_at
-      ? `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">DSGVO-Einwilligung</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">Erteilt am ${new Date(consent.given_at).toLocaleString("de-DE")}</td></tr>`
+      ? `<tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#12372b;">DSGVO-Einwilligung</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">Erteilt am ${new Date(consent.given_at).toLocaleString("de-DE")}</td></tr>`
       : "";
 
     const adminHtml = `
       <div style="font-family:sans-serif;max-width:600px;margin:0 auto;">
-        <div style="background:#006039;padding:24px;border-radius:12px 12px 0 0;">
-          <h1 style="color:#007a45;margin:0;font-size:22px;">Neue Funnel-Anfrage</h1>
+        <div style="background:#12372b;padding:24px;border-radius:12px 12px 0 0;">
+          <h1 style="color:#8a5320;margin:0;font-size:22px;">Neue Funnel-Anfrage</h1>
           <p style="color:rgba(255,255,255,0.7);margin:8px 0 0;">Der Agent übernimmt automatisch die erste Antwort</p>
         </div>
         <div style="background:#fff;padding:24px;border:1px solid #eee;">
-          <h2 style="color:#006039;font-size:16px;margin:0 0 16px;">Kontaktdaten</h2>
+          <h2 style="color:#12372b;font-size:16px;margin:0 0 16px;">Kontaktdaten</h2>
           <table style="width:100%;border-collapse:collapse;">
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Name</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc(contact.name)}</td></tr>
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Unternehmen</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc(contact.unternehmen || "–")}</td></tr>
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">E-Mail</td><td style="padding:8px 12px;border-bottom:1px solid #eee;"><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></td></tr>
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Telefon</td><td style="padding:8px 12px;border-bottom:1px solid #eee;"><a href="tel:${esc(contact.telefon)}">${esc(contact.telefon)}</a></td></tr>
-            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#006039;">Nachricht</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc(contact.nachricht || "–")}</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#12372b;">Name</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc(contact.name)}</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#12372b;">Unternehmen</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc(contact.unternehmen || "–")}</td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#12372b;">E-Mail</td><td style="padding:8px 12px;border-bottom:1px solid #eee;"><a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#12372b;">Telefon</td><td style="padding:8px 12px;border-bottom:1px solid #eee;"><a href="tel:${esc(contact.telefon)}">${esc(contact.telefon)}</a></td></tr>
+            <tr><td style="padding:8px 12px;border-bottom:1px solid #eee;font-weight:600;color:#12372b;">Nachricht</td><td style="padding:8px 12px;border-bottom:1px solid #eee;">${esc(contact.nachricht || "–")}</td></tr>
             ${consentRowHtml}
           </table>
-          <h2 style="color:#006039;font-size:16px;margin:24px 0 16px;">Funnel-Antworten</h2>
+          <h2 style="color:#12372b;font-size:16px;margin:24px 0 16px;">Funnel-Antworten</h2>
           <table style="width:100%;border-collapse:collapse;">${pathRowHtml}${answersHtml}</table>
         </div>
       </div>
@@ -160,7 +160,7 @@ export async function POST(req: Request) {
     // Admin-Mail nicht-blockierend (bounce soll den Flow nicht killen)
     try {
       await getResend().emails.send({
-        from: "CTN Schmiede Funnel <funnel@erfolgsschmieder.de>",
+        from: "360 Wealth & Performance Funnel <funnel@erfolgsschmieder.de>",
         to: ["info@erfolgsschmieder.de"],
         replyTo: contact.email,
         subject: `Neue Anfrage von ${contact.name}${contact.unternehmen ? ` (${contact.unternehmen})` : ""}`,

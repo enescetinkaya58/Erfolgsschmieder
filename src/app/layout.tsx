@@ -1,52 +1,40 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
-import { Playfair_Display } from "next/font/google";
+import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
-import { SITE } from "@/lib/site";
+import { OG_IMAGE, SITE, isOpen } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
+const grotesk = Hanken_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], display: "swap" });
+const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], display: "swap", style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: "CTN Schmiede Berlin – Unternehmensberatung für den Mittelstand",
-    template: "%s | CTN Schmiede Berlin",
+    default: `${SITE.name} – Beratung für Unternehmer und Mittelstand`,
+    template: `%s | ${SITE.name}`,
   },
   description:
     "360°-Beratung für mittelständische Unternehmen. Strategie, Vertrieb, Prozesse und Coaching – aus Berlin.",
-  openGraph: { siteName: SITE.name, locale: "de_DE", type: "website", images: ["/bilder/hero.webp"] },
+  openGraph: { siteName: SITE.name, locale: "de_DE", type: "website", images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE.name }] },
 };
 
 const orgLd = {
   "@context": "https://schema.org",
   "@type": ["Organization", "ProfessionalService"],
   "@id": `${SITE.url}/#organisation`,
-  name: "CTN Schmiede",
+  name: SITE.name,
   legalName: SITE.firma,
   url: SITE.url,
-  logo: `${SITE.url}/ctn-schmiede-logo.svg`,
-  image: `${SITE.url}/bilder/hero.webp`,
-  description: "360°-Unternehmensberatung für den deutschen Mittelstand aus Berlin.",
+  logo: `${SITE.url}/360-logo.svg`,
+  image: `${SITE.url}${OG_IMAGE}`,
+  description: "360°-Beratung für den deutschen Mittelstand aus Berlin.",
   telephone: "+49 30 70957015",
   email: SITE.email,
-  vatID: "DE348809822",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: SITE.strasse,
-    postalCode: SITE.plz,
-    addressLocality: SITE.ort,
-    addressCountry: "DE",
-  },
+  // Rechtsdaten nur ausgeben, wenn in site.ts eingetragen (nie Platzhalter in strukturierte Daten)
+  ...(isOpen(SITE.ustId) ? {} : { vatID: SITE.ustId }),
+  ...(isOpen(SITE.strasse) || isOpen(SITE.plz) || isOpen(SITE.ort)
+    ? {}
+    : { address: { "@type": "PostalAddress", streetAddress: SITE.strasse, postalCode: SITE.plz, addressLocality: SITE.ort, addressCountry: "DE" } }),
   founder: { "@type": "Person", name: "Enes Cetinkaya" },
   areaServed: "DE",
 };
@@ -57,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="de" className={`${geistSans.variable} ${playfair.variable} h-full antialiased`}>
+    <html lang="de" className={`${grotesk.variable} ${newsreader.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <JsonLd data={orgLd} />
         {children}

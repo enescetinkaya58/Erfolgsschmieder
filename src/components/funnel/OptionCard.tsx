@@ -21,10 +21,10 @@ export function OptionCard({
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.985 }}
       transition={{ type: "spring", stiffness: 400, damping: 30 }}
-      className={`group relative w-full text-left px-5 py-5 sm:py-4 rounded-2xl border transition-colors duration-200 flex items-center gap-4 min-h-[64px] ${
+      className={`group relative w-full text-left px-5 py-5 sm:py-4 rounded-lg border transition-colors duration-200 flex items-center gap-4 min-h-[64px] ${
         isSelected
-          ? "bg-accent/10 border-accent text-white shadow-[0_0_0_1px_var(--color-accent)]"
-          : "bg-white/[0.03] border-white/10 text-gray-300 hover:bg-white/[0.06] hover:border-white/20"
+          ? "bg-white/10 border-accent-light text-white shadow-[0_0_0_1px_var(--color-accent-light)]"
+          : "bg-white/[0.03] border-white/10 text-soft hover:bg-white/[0.06] hover:border-white/20"
       }`}
     >
       <span
@@ -32,7 +32,7 @@ export function OptionCard({
           isMultiple
             ? "w-5 h-5 rounded border-2"
             : "w-5 h-5 rounded-full border-2"
-        } ${isSelected ? "border-accent bg-accent" : "border-gray-500 group-hover:border-gray-400"}`}
+        } ${isSelected ? "border-accent-light bg-accent-light" : "border-gray-400 group-hover:border-soft"}`}
         aria-hidden="true"
       >
         {isSelected && isMultiple && (

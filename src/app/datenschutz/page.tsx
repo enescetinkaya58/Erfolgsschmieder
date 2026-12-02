@@ -1,25 +1,26 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import { pageMeta } from "@/lib/site";
+import Rechtswert from "@/components/Rechtswert";
+import { SITE, pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "Datenschutzerklärung", description: "Datenschutzerklärung der CTN Schmiede Berlin.", path: "/datenschutz" });
+export const metadata = pageMeta({ title: "Datenschutzerklärung", description: "Datenschutzerklärung der 360 Wealth & Performance GmbH.", path: "/datenschutz" });
 
 export default function Datenschutz() {
   return (
     <>
       <Nav />
-      <main id="inhalt" className="pt-32 pb-20 bg-white break-words">
-        <div className="max-w-3xl mx-auto px-6 lg:px-8">
-          <h1 className="font-serif text-4xl font-bold text-brand-dark mb-10">
+      <main id="inhalt" className="pt-36 pb-24 bg-white break-words">
+        <div className="wrap max-w-3xl">
+          <h1 className="text-5xl text-brand mb-10">
             Datenschutzerklärung
           </h1>
 
-          <div className="prose prose-gray max-w-none text-gray-600 leading-relaxed space-y-8">
+          <div className="max-w-none text-muted leading-relaxed space-y-8">
             <section>
-              <h2 className="text-xl font-bold text-brand-dark mt-10 mb-4">
+              <h2 className="text-2xl text-brand mt-10 mb-4">
                 1. Datenschutz auf einen Blick
               </h2>
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Allgemeine Hinweise
               </h3>
               <p>
@@ -31,10 +32,10 @@ export default function Datenschutz() {
                 nachfolgenden Datenschutzerklärung.
               </p>
 
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Datenerfassung auf dieser Website
               </h3>
-              <p className="font-medium text-brand-dark">
+              <p className="font-medium text-brand">
                 Wer ist verantwortlich für die Datenerfassung auf dieser
                 Website?
               </p>
@@ -43,20 +44,20 @@ export default function Datenschutz() {
                 Websitebetreiber:
               </p>
               <p>
-                CTN Immobilien und Versicherung GmbH
+                {SITE.firma}
                 <br />
-                Enes Cetinkaya (Geschäftsführer)
+                Vertreten durch: <Rechtswert v={SITE.vertretung} />
                 <br />
-                Spielhagenstraße 7
+                <Rechtswert v={SITE.strasse} />
                 <br />
-                10585 Berlin, Deutschland
+                <Rechtswert v={SITE.plz} /> <Rechtswert v={SITE.ort} />
                 <br />
-Telefon: 030 7095 7015
+                Telefon: {SITE.tel}
                 <br />
-                E-Mail: info@erfolgsschmieder.de
+                E-Mail: {SITE.email}
               </p>
 
-              <p className="font-medium text-brand-dark mt-4">
+              <p className="font-medium text-brand mt-4">
                 Wie erfassen wir Ihre Daten?
               </p>
               <p>
@@ -69,7 +70,7 @@ Telefon: 030 7095 7015
                 des Seitenaufrufs).
               </p>
 
-              <p className="font-medium text-brand-dark mt-4">
+              <p className="font-medium text-brand mt-4">
                 Wofür nutzen wir Ihre Daten?
               </p>
               <p>
@@ -81,7 +82,7 @@ Telefon: 030 7095 7015
                 Fall von Anschlussfragen bei uns gespeichert.
               </p>
 
-              <p className="font-medium text-brand-dark mt-4">
+              <p className="font-medium text-brand mt-4">
                 Welche Rechte haben Sie bezüglich Ihrer Daten?
               </p>
               <p>
@@ -99,7 +100,7 @@ Telefon: 030 7095 7015
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-brand-dark mt-10 mb-4">
+              <h2 className="text-2xl text-brand mt-10 mb-4">
                 2. Hosting
               </h2>
               <p>
@@ -119,10 +120,10 @@ Telefon: 030 7095 7015
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-brand-dark mt-10 mb-4">
+              <h2 className="text-2xl text-brand mt-10 mb-4">
                 3. Allgemeine Hinweise und Pflichtinformationen
               </h2>
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Datenschutz
               </h3>
               <p>
@@ -138,20 +139,22 @@ Telefon: 030 7095 7015
                 durch Dritte ist nicht möglich.
               </p>
 
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Verantwortliche Stelle
               </h3>
               <p>Die verantwortliche Stelle für die Datenverarbeitung ist:</p>
               <p>
-                CTN Immobilien und Versicherung GmbH
+                {SITE.firma}
                 <br />
-                Enes Cetinkaya
+                Vertreten durch: <Rechtswert v={SITE.vertretung} />
                 <br />
-                Berlin, Deutschland
+                <Rechtswert v={SITE.strasse} />
                 <br />
-Telefon: 030 7095 7015
+                <Rechtswert v={SITE.plz} /> <Rechtswert v={SITE.ort} />
                 <br />
-                E-Mail: info@erfolgsschmieder.de
+                Telefon: {SITE.tel}
+                <br />
+                E-Mail: {SITE.email}
               </p>
               <p>
                 Verantwortliche Stelle ist die natürliche oder juristische
@@ -160,7 +163,7 @@ Telefon: 030 7095 7015
                 entscheidet.
               </p>
 
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Speicherdauer
               </h3>
               <p>
@@ -173,7 +176,7 @@ Telefon: 030 7095 7015
                 für die Speicherung Ihrer personenbezogenen Daten haben.
               </p>
 
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Widerruf Ihrer Einwilligung zur Datenverarbeitung
               </h3>
               <p>
@@ -184,7 +187,7 @@ Telefon: 030 7095 7015
                 Widerruf unberührt.
               </p>
 
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Beschwerderecht bei der zuständigen Aufsichtsbehörde
               </h3>
               <p>
@@ -194,7 +197,7 @@ Telefon: 030 7095 7015
                 Berliner Beauftragte für Datenschutz und Informationsfreiheit.
               </p>
 
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Recht auf Datenübertragbarkeit
               </h3>
               <p>
@@ -204,7 +207,7 @@ Telefon: 030 7095 7015
                 maschinenlesbaren Format aushändigen zu lassen.
               </p>
 
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Auskunft, Löschung und Berichtigung
               </h3>
               <p>
@@ -219,10 +222,10 @@ Telefon: 030 7095 7015
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-brand-dark mt-10 mb-4">
+              <h2 className="text-2xl text-brand mt-10 mb-4">
                 4. Datenerfassung auf dieser Website
               </h2>
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Server-Log-Dateien
               </h3>
               <p>
@@ -244,7 +247,7 @@ Telefon: 030 7095 7015
                 Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO.
               </p>
 
-              <h3 className="text-lg font-semibold text-brand-dark mt-6 mb-2">
+              <h3 className="text-xl text-brand mt-6 mb-2">
                 Kontaktformular / Funnel
               </h3>
               <p>
@@ -276,7 +279,7 @@ Telefon: 030 7095 7015
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-brand-dark mt-10 mb-4">
+              <h2 className="text-2xl text-brand mt-10 mb-4">
                 5. Analyse-Tools und Werbung
               </h2>
               <p>
@@ -287,7 +290,7 @@ Telefon: 030 7095 7015
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-brand-dark mt-10 mb-4">
+              <h2 className="text-2xl text-brand mt-10 mb-4">
                 6. SSL- bzw. TLS-Verschlüsselung
               </h2>
               <p>
