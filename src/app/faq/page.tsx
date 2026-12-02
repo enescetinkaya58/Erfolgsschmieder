@@ -8,7 +8,7 @@ import { FAQS, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Häufige Fragen",
-  description: "Antworten auf die häufigsten Fragen zum kostenlosen Erstgespräch, zum Vorgehen und zur Zusammenarbeit mit der CTN Schmiede.",
+  description: "Antworten auf die häufigsten Fragen zum kostenlosen Erstgespräch, zum Vorgehen und zu den Kosten bei 360 Wealth & Performance.",
   path: "/faq",
   image: "/bilder/fenster.webp",
 });
@@ -26,7 +26,7 @@ export default function Faq() {
       <Nav />
       <main id="inhalt">
         <PageHero label="FAQ" title="Noch unsicher? Das ist normal." text="Hier finden Sie Antworten auf die häufigsten Fragen." image="/bilder/fenster.webp" alt="Blick durch ein Altbaufenster auf Berliner Dächer und den Fernsehturm" />
-        <section className="py-20 lg:py-28 bg-white"><div className="px-6"><FaqListe /></div></section>
+        <section className="py-24 lg:py-32 bg-white"><div className="px-6"><FaqListe /></div></section>
         <CTA />
       </main>
       <Footer />

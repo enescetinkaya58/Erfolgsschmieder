@@ -20,22 +20,22 @@ export function QuestionView({
   return (
     <div className="text-center">
       <div className="flex justify-center mb-7">
-        <div className="w-24 h-24 rounded-2xl bg-accent/10 border border-accent/20 flex items-center justify-center">
+        <div className="w-24 h-24 rounded-lg bg-white/5 border border-white/15 flex items-center justify-center">
           <QuestionIcon name={question.icon} />
         </div>
       </div>
 
-      <span className="inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-accent mb-5">
-        <span className="w-1 h-1 rounded-full bg-accent" aria-hidden="true" />
+      <span className="inline-flex items-center gap-2 px-4 py-1.5 text-[11px] font-semibold tracking-[0.2em] uppercase text-accent-light mb-5">
+        <span className="w-1 h-1 rounded-full bg-accent-light" aria-hidden="true" />
         Frage {index + 1} von {total}
       </span>
 
-      <h1 className="font-serif text-[26px] sm:text-3xl lg:text-4xl font-bold text-white leading-[1.15] max-w-2xl mx-auto">
+      <h1 className="text-[28px] sm:text-4xl lg:text-5xl text-white leading-[1.15] max-w-2xl mx-auto">
         {question.question}
       </h1>
 
       {question.multiple && (
-        <p className="mt-3 text-sm text-gray-500">
+        <p className="mt-3 text-sm text-soft">
           Mehrere Antworten möglich
         </p>
       )}

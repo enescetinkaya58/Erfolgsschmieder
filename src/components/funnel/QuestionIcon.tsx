@@ -19,7 +19,7 @@ const PATHS: Record<IconName, string> = {
 
 export function QuestionIcon({
   name,
-  className = "w-14 h-14 text-accent",
+  className = "w-14 h-14 text-accent-light",
 }: {
   name: IconName;
   className?: string;

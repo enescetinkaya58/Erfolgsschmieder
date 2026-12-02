@@ -1,24 +1,94 @@
 import type { Metadata } from "next";
 
+export const OPEN = "[noch offen]";
+/** true, solange ein Rechtsfeld noch nicht eingetragen ist. */
+export const isOpen = (v: string) => v.includes(OPEN);
+
+/*
+ * EINZIGE STELLE für die Rechtsdaten des Betreibers (Impressum, Datenschutz, Footer, Kontakt, JSON-LD).
+ * Alle Felder mit "[noch offen]" müssen vor dem Livegang ersetzt werden (siehe docs/OFFENE-BELEGE.md).
+ * Im Produktionsbuild bricht scripts/check-legal.mjs ab, solange noch ein Platzhalter steht.
+ */
+/**
+ * UMSCHALTER FIRMIERUNG: false = rechtlich eingetragen ist noch die CTN Immobilien und Versicherung GmbH,
+ * die Marke "360 Wealth & Performance" ist nur der Auftritt. Nach Eintragung der Umfirmierung auf true setzen
+ * (Impressum, Datenschutz, Footer-Rechtszeile und JSON-LD wechseln automatisch, siehe docs/NACH-DEM-NOTAR.md).
+ */
+export const UMFIRMIERT = false;
+/** false = Portraits der Founder werden nicht gezeigt (Initialen-Platzhalter); true erst mit Einwilligungen und Dateien in public/. */
+export const FOTOS_FREIGEGEBEN = false;
+const FIRMA_ALT = "CTN Immobilien und Versicherung GmbH";
+const FIRMA_NEU = "360 Wealth & Performance GmbH";
+
 export const SITE = {
-  name: "CTN Schmiede",
-  url: "https://erfolgsschmieder.de",
-  tel: "030 7095 7015",
+  name: "360 Wealth & Performance",
+  kurz: "360",
+  url: "https://erfolgsschmieder.de", // Domain bleibt
+  tel: "030 7095 7015", // bisherige Nummer, bleibt vorerst
   telHref: "tel:03070957015",
-  email: "info@erfolgsschmieder.de",
-  firma: "CTN Immobilien und Versicherung GmbH",
-  strasse: "Spielhagenstraße 7",
-  plz: "10585",
+  email: "info@erfolgsschmieder.de", // bleibt unverändert
+  /** Eingetragene Firma (Rechtstexte, Footer-Rechtszeile, legalName) */
+  firma: UMFIRMIERT ? FIRMA_NEU : FIRMA_ALT,
+  /** Früherer Name, nur nach der Umfirmierung (alternateName) */
+  bisher: UMFIRMIERT ? FIRMA_ALT : "",
+  /** Erläuternder Zusatz für Impressum und Datenschutz */
+  firmaZusatz: UMFIRMIERT
+    ? "(bisher: " + FIRMA_ALT + ")"
+    : "Die Gesellschaft tritt unter der Marke 360 Wealth & Performance auf. Eine Umfirmierung in " + FIRMA_NEU + " ist in Vorbereitung.",
+  /** Kurzer Zusatz für die Footer-Rechtszeile */
+  firmaZusatzKurz: UMFIRMIERT ? "(bisher: " + FIRMA_ALT + ")" : "Auftritt unter der Marke 360 Wealth & Performance.",
+  strasse: "Provinzstraße 40a",
+  plz: "13409",
   ort: "Berlin",
+  vertretung: "Enes Cetinkaya und Jerome Deres, jeweils Geschäftsführer und vertretungsberechtigt",
+  registergericht: "Amtsgericht Charlottenburg (Berlin)",
+  registernummer: "HRB 235172 B",
+  ustId: "DE348809822",
+  aufsicht: "Die Tätigkeit der Gesellschaft (Beratung und Coaching) ist nicht erlaubnispflichtig. Eine Aufsichtsbehörde besteht nicht.",
+  inhaltlichVerantwortlich: "Enes Cetinkaya, Provinzstraße 40a, 13409 Berlin",
 };
+
+/** Anschrift als Zeilen, z. B. für Footer und Kontakt. */
+export const adresseZeilen = () => [SITE.name, SITE.strasse, isOpen(SITE.plz) && isOpen(SITE.ort) ? OPEN : `${SITE.plz} ${SITE.ort}`];
+
+export const OG_IMAGE = "/og-360.jpg";
 
 export const NAV = [
   { href: "/leistungen", label: "Leistungen" },
   { href: "/vorgehen", label: "Vorgehen" },
-  { href: "/referenzen", label: "Referenzen" },
-  { href: "/ueber-uns", label: "Über uns" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/insights", label: "Insights" },
+  { href: "/ueber-uns", label: "Team" },
   { href: "/kontakt", label: "Kontakt" },
+];
+
+/** Die zwei Partner (Reihenfolge = Anzeige). Biografien nur aus Belegtem, siehe docs/OFFENE-BELEGE.md. */
+export const PERSONEN = [
+  {
+    name: "E. Cetinkaya",
+    rolle: "Partner, Founder & CEO",
+    initialen: "EC",
+    bild: "/images/portrait-ec.webp",
+    alt: "E. Cetinkaya, Partner, Founder und CEO von 360 Wealth & Performance",
+    kurz: "Begleitet Unternehmer bei Strategie, Vertrieb, Prozessen und Skalierung.",
+    text: [
+      "E. Cetinkaya begleitet Unternehmer bei Strategie, Vertrieb, Prozessen und Skalierung.",
+      "Die Überzeugung hinter 360 Wealth & Performance: Unternehmer brauchen keine Berichte, die in der Schublade verschwinden, sondern jemanden, der mit anpackt, die Sprache des Mittelstands spricht und auf Ergebnisse achtet.",
+    ],
+    felder: ["Strategie und Vertrieb", "Prozesse und Skalierung", "Investitionsentscheidungen"],
+  },
+  {
+    name: "Jerome Deres",
+    rolle: "Partner, Founder & CEO",
+    initialen: "JD",
+    bild: "/images/portrait-jd.jpg",
+    alt: "Jerome Deres, Partner, Founder und CEO von 360 Wealth & Performance",
+    kurz: "Coach und Mentor mit Leidenschaft für Entwicklung und Leistung.",
+    text: [
+      "Jerome Deres arbeitet als Coach und Mentor mit Menschen und Teams. Sein Schwerpunkt liegt auf Klarheit, Führung und Skalierung.",
+      "Er begleitet Unternehmer und Führungskräfte dabei, Leistung nachhaltig zu entwickeln: mit klaren Prioritäten, belastbaren Entscheidungen und einer Selbstführung, die im Alltag trägt.",
+    ],
+    felder: ["Coaching und Mentoring", "Führung und Selbstführung", "Leistung und Teamentwicklung"],
+  },
 ];
 
 export type Leistung = {
@@ -32,6 +102,8 @@ export type Leistung = {
   fuer: string[];
   inhalte: string[];
   ablauf: string[];
+  /** Suchergebnis-Titel (ohne Markenzusatz) und Beschreibung, siehe docs/KEYWORDS.md */
+  meta: { titel: string; beschreibung: string };
 };
 
 export const LEISTUNGEN: Leistung[] = [
@@ -62,6 +134,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Fahrplan mit klaren Meilensteinen und Verantwortlichkeiten",
       "Begleitung der Umsetzung mit regelmäßigen Check-ins",
     ],
+    meta: {
+      titel: "Strategieberatung Mittelstand Berlin",
+      beschreibung:
+        "Strategieberatung für Unternehmer in Berlin: Geschäftsmodell analysieren, Wachstumshebel finden, Nachfolge und Neuausrichtung mit klarer Roadmap planen.",
+    },
   },
   {
     slug: "vertrieb-und-skalierung",
@@ -89,14 +166,19 @@ export const LEISTUNGEN: Leistung[] = [
       "Einführung im Team und Anpassung an Ihren Alltag",
       "Messen, nachschärfen, skalieren",
     ],
+    meta: {
+      titel: "Vertriebsberatung für Unternehmer",
+      beschreibung:
+        "Vertriebsberatung und Skalierung für den Mittelstand: Kundengewinnung, Vertriebsprozess und Marketing aufbauen, damit neue Kunden planbar entstehen.",
+    },
   },
   {
     slug: "prozesse-und-digitalisierung",
     titel: "Prozesse & Digitalisierung",
     kurz: "Weniger Reibungsverluste: klare Übergaben, passende Tools und weniger manuelle Arbeit im Alltag.",
     ergebnis: "Prozesse, die ohne Sie laufen",
-    bild: "/bilder/buero.webp",
-    alt: "Heller Beratungsraum in einem Berliner Altbau mit Holztisch",
+    bild: "/buero/loft-seite.webp",
+    alt: "Blick in ein Loft-Büro mit Stahlträgern, Holzdecke, Galerie und ovalem Besprechungstisch",
     intro:
       "Wenn ohne Sie nichts läuft, liegt das selten am Team, sondern an fehlender Struktur. Wir ordnen Abläufe und Zuständigkeiten, damit Ihr Unternehmen auch ohne Dauerpräsenz funktioniert.",
     fuer: [
@@ -117,6 +199,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Neue Abläufe und Tools einführen",
       "Verantwortlichkeiten festlegen und dokumentieren",
     ],
+    meta: {
+      titel: "Prozessoptimierung im Mittelstand",
+      beschreibung:
+        "Prozessoptimierung und Digitalisierung im Mittelstand: Abläufe ordnen, Doppelarbeit abbauen, passende Tools einführen und Zuständigkeiten klären.",
+    },
   },
   {
     slug: "existenzgruendung",
@@ -136,7 +223,7 @@ export const LEISTUNGEN: Leistung[] = [
       "Konzeptschärfung und Geschäftsmodell",
       "Businessplan",
       "Finanzierung als Teil der Beratung",
-      "Steuerliche Fragen der Gründung mit unserer Steuerberaterin",
+      "Steuerliche Fragen der Gründung",
     ],
     ablauf: [
       "Standortbestimmung: Wo stehen Sie mit Ihrer Idee?",
@@ -144,11 +231,16 @@ export const LEISTUNGEN: Leistung[] = [
       "Plan für Finanzierung und Start",
       "Begleitung durch die ersten Schritte",
     ],
+    meta: {
+      titel: "Existenzgründungsberatung Berlin",
+      beschreibung:
+        "Existenzgründungsberatung in Berlin: Geschäftsidee schärfen, Businessplan und Finanzierung vorbereiten und die ersten Schritte gemeinsam gehen.",
+    },
   },
   {
     slug: "coaching-und-mentoring",
     titel: "Coaching & Mentoring",
-    kurz: "Unser Business Master Coach arbeitet direkt mit Ihnen an Ihrer Führungskompetenz.",
+    kurz: "Jerome Deres arbeitet als Coach und Mentor direkt mit Ihnen an Ihrer Führungskompetenz.",
     ergebnis: "Souveräne Führung, klare Entscheidungen",
     bild: "/bilder/coaching.webp",
     alt: "Zwei Ledersessel in einem ruhigen Raum mit hohen Fenstern",
@@ -171,6 +263,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Konkrete Aufgaben für den Führungsalltag",
       "Rückblick und Anpassung der Ziele",
     ],
+    meta: {
+      titel: "Business Coaching Berlin",
+      beschreibung:
+        "Business Coaching und Mentoring für Unternehmer und Führungskräfte in Berlin: Klarheit, Führung und Entscheidungsstärke in regelmäßigen Einzelgesprächen.",
+    },
   },
   {
     slug: "solar-versicherung-immobilien",
@@ -180,7 +277,7 @@ export const LEISTUNGEN: Leistung[] = [
     bild: "/bilder/solar.webp",
     alt: "Solarmodule auf einem Berliner Dach bei Sonnenuntergang",
     intro:
-      "Unser Geschäftsführer ist Sachverständiger für Photovoltaik und Stromspeicher und erfahrener Versicherungsmakler. Davon profitieren Sie, wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen.",
+      "Wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen, lohnt sich ein gemeinsamer Blick. Wir ordnen Ihre Optionen und bereiten Entscheidungen vor, die über das Tagesgeschäft hinausgehen.",
     fuer: [
       "Unternehmer mit Investitionsentscheidungen jenseits des Tagesgeschäfts",
       "Betriebe, die ihre Versicherungsstrategie prüfen wollen",
@@ -197,6 +294,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Einordnung der Optionen mit Vor- und Nachteilen",
       "Empfehlung und Umsetzungsplan",
     ],
+    meta: {
+      titel: "Solar, Versicherung & Immobilien",
+      beschreibung:
+        "Beratung zu Photovoltaik, Versicherungsstrategie und Immobilien für Unternehmer: Investitionen, Absicherung und Energie zusammen betrachten.",
+    },
   },
 ];
 
@@ -221,6 +323,12 @@ export const SCHRITTE = [
   },
 ];
 
+export const PRINZIPIEN = [
+  ["Mit anpacken", "Wir übergeben keinen Bericht und verschwinden. Wir setzen gemeinsam mit Ihnen um."],
+  ["Messbar", "Jedes Projekt hat klare Meilensteine, an denen Sie Fortschritt ablesen können."],
+  ["Ohne Zwang", "Wir arbeiten projektbasiert. Ob daraus mehr wird, entscheiden Sie."],
+];
+
 export const FAQS = [
   {
     q: "Was kostet das Erstgespräch?",
@@ -231,12 +339,20 @@ export const FAQS = [
     a: "Wir liefern keine Berichte, die in der Schublade verschwinden. Wir packen mit an, setzen gemeinsam um und messen die Ergebnisse.",
   },
   {
-    q: "Für wen ist die CTN Schmiede geeignet?",
-    a: "Für mittelständische Unternehmer und Geschäftsführer, die wachsen wollen, aber das Gefühl haben, auf der Stelle zu treten. Erfahrung haben wir unter anderem in Gastronomie, Dienstleistung und Energiebranche.",
+    q: "Für wen ist 360 Wealth & Performance geeignet?",
+    a: "Für mittelständische Unternehmer und Geschäftsführer, die wachsen wollen, aber das Gefühl haben, auf der Stelle zu treten. Branchenübergreifend, im Mittelstand und in der Selbstständigkeit.",
   },
   {
     q: "Wie schnell sehe ich Ergebnisse?",
     a: "Das hängt von Ausgangslage und Thema ab. Unser Ziel ist, früh sichtbare Quick Wins zu erreichen und gleichzeitig langfristige Strukturen aufzubauen. Im Erstgespräch geben wir Ihnen dazu eine ehrliche Einschätzung.",
+  },
+  {
+    q: "Was kostet eine Zusammenarbeit?",
+    a: "Das hängt vom Umfang des Projekts ab. Im kostenlosen Erstgespräch klären wir Ziel und Aufwand und besprechen dort auch die Kosten, bevor Sie sich für etwas entscheiden.",
+  },
+  {
+    q: "Was ist der Unterschied zwischen Beratung und Coaching?",
+    a: "Beratung bringt Fachwissen und Konzepte ein und setzt gemeinsam mit Ihnen um. Coaching begleitet Sie bei Ihrer eigenen Führungs- und Entscheidungsarbeit, ohne Lösungen vorzugeben. Beides lässt sich kombinieren, wenn es zu Ihrer Situation passt.",
   },
   {
     q: "Was genau passiert im Erstgespräch?",
@@ -247,8 +363,8 @@ export const FAQS = [
     a: "Nein. Wir arbeiten auf Basis klar definierter Projekte mit Meilensteinen. Ob daraus eine längere Zusammenarbeit wird, entscheiden Sie.",
   },
   {
-    q: "Sie bieten auch Versicherung und Solar an. Ist das seriös?",
-    a: "Unser Geschäftsführer Enes Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahrener Versicherungsmakler. Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts.",
+    q: "Beraten Sie auch zu Solar, Versicherung und Immobilien?",
+    a: "Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts. Welche Fragen wir selbst beantworten und wo wir an passende Fachleute verweisen, klären wir im Erstgespräch.",
   },
   {
     q: "Was passiert mit meinen Angaben im Fragebogen?",
@@ -256,26 +372,17 @@ export const FAQS = [
   },
 ];
 
-export const BRANCHEN_KUNDEN = [
-  { name: "Emsal Gastro", logo: "/images/Emsalgastro Logo.png" },
-  { name: "Hasir Nollendorfplatz", logo: "/images/Hasir nollendorfplatz logo.png" },
-  { name: "Beef & Grill Club by Hasir", logo: "/images/Beef and grill club by hasir logo.jpg" },
-  { name: "Pascarella", logo: "/images/Pascarella Schlüter str logo.jpg" },
-  { name: "Solar Star GmbH", logo: "/images/cropped-Solar_Star_GmbH-logo.webp" },
-  { name: "Fitomat", logo: "/images/fitomat logo.png" },
-  { name: "Star Tours", logo: "/images/star-tours-logo.png" },
-  { name: "Cizgi Rent a Car", logo: "/images/cizgi-logo.webp" },
-];
-
 export function pageMeta(o: {
   title: string;
   description: string;
   path: string;
   image?: string;
+  /** Titel ohne Markenzusatz verwenden */
+  absolute?: boolean;
 }): Metadata {
-  const image = o.image ?? "/bilder/hero.webp";
+  const image = o.image ?? OG_IMAGE;
   return {
-    title: o.title,
+    title: o.absolute ? { absolute: o.title } : o.title,
     description: o.description,
     alternates: { canonical: o.path },
     openGraph: {
@@ -285,7 +392,7 @@ export function pageMeta(o: {
       siteName: SITE.name,
       locale: "de_DE",
       type: "website",
-      images: [{ url: image, width: 1344, height: 752, alt: o.title }],
+      images: [{ url: image, ...(image === OG_IMAGE ? { width: 1200, height: 630 } : { width: 1344, height: 752 }), alt: o.title }],
     },
     twitter: { card: "summary_large_image", title: o.title, description: o.description, images: [image] },
   };
