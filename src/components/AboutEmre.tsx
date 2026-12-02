@@ -50,30 +50,28 @@ export default function AboutEmre() {
           <div className="relative">
             <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-xl">
               <Image
-                src="/images/hero.jpg"
+                src="/bilder/gruender.webp"
                 alt="Emre Enes Cetinkaya – Gründer der CTN Schmiede Berlin"
                 fill
                 className="object-cover object-top"
-                quality={100}
-                unoptimized
                 sizes="(max-width: 1024px) 100vw, 50vw"
               />
             </div>
             {/* Stats overlay */}
             <div className="absolute -bottom-5 left-6 right-6 bg-brand-dark rounded-2xl p-5 flex items-center justify-around text-center shadow-xl">
               <div>
-                <p className="text-2xl font-bold text-accent">2017</p>
-                <p className="text-xs text-gray-400 mt-1">Unternehmer seit</p>
+                <p className="text-2xl font-bold text-accent-light">2017</p>
+                <p className="text-xs text-gray-300 mt-1">Unternehmer seit</p>
               </div>
               <div className="w-px h-10 bg-white/10" />
               <div>
-                <p className="text-2xl font-bold text-accent">2021</p>
-                <p className="text-xs text-gray-400 mt-1">CTN GmbH gegründet</p>
+                <p className="text-2xl font-bold text-accent-light">2021</p>
+                <p className="text-xs text-gray-300 mt-1">CTN GmbH gegründet</p>
               </div>
               <div className="w-px h-10 bg-white/10" />
               <div>
-                <p className="text-2xl font-bold text-accent">5,0</p>
-                <p className="text-xs text-gray-400 mt-1">Google Rating</p>
+                <p className="text-2xl font-bold text-accent-light">5,0</p>
+                <p className="text-xs text-gray-300 mt-1">Google Rating</p>
               </div>
             </div>
           </div>
@@ -161,8 +159,6 @@ export default function AboutEmre() {
                     alt={member.name}
                     fill
                     className="object-cover object-top"
-                    quality={100}
-                    unoptimized
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 </div>

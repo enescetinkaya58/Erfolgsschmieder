@@ -1,11 +1,14 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { pageMeta } from "@/lib/site";
+
+export const metadata = pageMeta({ title: "Datenschutzerklärung", description: "Datenschutzerklärung der CTN Schmiede Berlin.", path: "/datenschutz" });
 
 export default function Datenschutz() {
   return (
     <>
       <Nav />
-      <main className="pt-32 pb-20 bg-white">
+      <main id="inhalt" className="pt-32 pb-20 bg-white break-words">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <h1 className="font-serif text-4xl font-bold text-brand-dark mb-10">
             Datenschutzerklärung
@@ -291,8 +294,8 @@ Telefon: 030 1210 8372
                 Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der
                 Übertragung vertraulicher Inhalte eine SSL- bzw.
                 TLS-Verschlüsselung. Eine verschlüsselte Verbindung erkennen Sie
-                daran, dass die Adresszeile des Browsers von „http://" auf
-                „https://" wechselt und an dem Schloss-Symbol in Ihrer
+                daran, dass die Adresszeile des Browsers von „http://&quot; auf
+                „https://&quot; wechselt und an dem Schloss-Symbol in Ihrer
                 Browserzeile.
               </p>
             </section>
