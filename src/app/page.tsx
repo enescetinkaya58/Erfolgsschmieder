@@ -11,9 +11,10 @@ import { Button, FaqListe, Heading, LeistungenGrid, Logos, Schritte } from "@/co
 import { PERSONEN, PRINZIPIEN, SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
-  title: `${SITE.name} – Beratung für Unternehmer und Mittelstand`,
+  title: `${SITE.name} | Beratung & Coaching Berlin`,
+  absolute: true,
   description:
-    "Ihr Unternehmen wächst nicht mehr? Strategie, Vertrieb, Prozesse und Coaching aus Berlin. Jetzt kostenloses Erstgespräch sichern.",
+    "Unternehmensberatung und Coaching in Berlin für den Mittelstand: Strategie, Vertrieb, Prozesse und Führung. Jetzt kostenloses Erstgespräch sichern.",
   path: "/",
 });
 
@@ -23,11 +24,11 @@ export default function Home() {
       <Nav />
       <main id="inhalt">
         <section className="on-dark relative isolate overflow-hidden bg-brand-dark pt-[4.5rem]">
-          <Image src="/buero/loft-halle.webp" alt="Weite Büro-Halle mit Stahlträgern, Holzdecke, Galerie und ovalem Besprechungstisch" fill priority sizes="100vw" className="object-cover -z-20" />
+          <Image src="/buero/loft-halle.webp" alt="Weite Büro-Halle mit Stahlträgern, Holzdecke, Galerie und ovalem Besprechungstisch" fill preload fetchPriority="high" sizes="100vw" className="object-cover -z-20" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-dark via-brand-dark/80 to-brand-dark/25" />
           <Orbit className="absolute -right-48 -top-32 -z-10 w-[48rem] hidden lg:block" />
           <div className="wrap py-28 lg:py-44">
-            <p className="eyebrow rise">{SITE.name}</p>
+            <p className="eyebrow rise">Unternehmensberatung und Coaching in Berlin</p>
             <h1 className="rise rise-2 mt-6 text-5xl sm:text-6xl lg:text-7xl text-white leading-[1.05] max-w-3xl">
               Ihr Unternehmen wächst nicht mehr?
             </h1>

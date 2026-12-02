@@ -71,4 +71,9 @@ Quelle aller Einträge: bisherige Seite in main (`BRANCHEN_KUNDEN`, `Referenzen.
 
 ## 7. Insights
 
-Vier allgemeine Fachartikel (`src/lib/insights.ts`), Stand Dezember 2026, ohne Zahlen, Renditeaussagen oder Produktempfehlungen. Redaktionell und, beim Vermögensartikel, rechtlich gegenlesen lassen; Stand-Hinweise bei Änderungen aktualisieren.
+Sechs allgemeine Fachartikel (`src/lib/insights.ts`), Stand Dezember 2026, ohne Zahlen, Renditeaussagen oder Produktempfehlungen. Redaktionell und, beim Vermögensartikel, rechtlich gegenlesen lassen; Stand-Hinweise bei Änderungen aktualisieren.
+
+Die Insights nennen als Verfasser die Organisation (kein Personenname), weil Biografien noch nicht freigegeben sind. Der Funnel ist auf `noindex` gestellt und nicht in der Sitemap; das bei Bedarf in `src/app/funnel/layout.tsx` und `src/app/sitemap.ts` ändern.
+
+## 8. Umgebung für den Livegang (Vercel)
+Benötigte Variablen laut Code: `RESEND_API_KEY`, `ANTHROPIC_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_SERVICE_KEY`. Resend-Absender `funnel@` und `enes@erfolgsschmieder.de` müssen für die Domain verifiziert sein.

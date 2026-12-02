@@ -6,7 +6,8 @@ import CTA from "@/components/CTA";
 import JsonLd from "@/components/JsonLd";
 import { InsightListe } from "@/components/InsightKarten";
 import { INSIGHTS, lesezeitMin } from "@/lib/insights";
-import { SITE, pageMeta } from "@/lib/site";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { LEISTUNGEN, SITE, pageMeta } from "@/lib/site";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,13 +21,14 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const i = INSIGHTS.find((x) => x.slug === slug);
   if (!i) return {};
-  return pageMeta({ title: i.titel, description: i.teaser, path: `/insights/${i.slug}` });
+  return pageMeta({ title: i.seoTitel, description: i.teaser, path: `/insights/${i.slug}` });
 }
 
 export default async function InsightSeite({ params }: Props) {
   const { slug } = await params;
   const i = INSIGHTS.find((x) => x.slug === slug);
   if (!i) notFound();
+  const leistung = LEISTUNGEN.find((l) => l.slug === i.leistung);
 
   return (
     <>
@@ -48,7 +50,7 @@ export default async function InsightSeite({ params }: Props) {
       <main id="inhalt">
         <article className="pt-36 pb-24 bg-white">
           <div className="wrap max-w-3xl">
-            <Link href="/insights" className="block w-fit text-sm font-semibold text-accent-ink underline underline-offset-4">Alle Insights</Link>
+            <Breadcrumbs pfad={[{ name: "Insights", href: "/insights" }, { name: i.seoTitel, href: `/insights/${i.slug}` }]} />
             <p className="eyebrow mt-8">{i.thema}</p>
             <h1 className="mt-4 text-4xl sm:text-5xl text-brand leading-[1.1]">{i.titel}</h1>
             <p className="mt-6 text-xl text-muted">{i.teaser}</p>
@@ -65,7 +67,16 @@ export default async function InsightSeite({ params }: Props) {
               ))}
             </div>
 
-            <aside className="mt-14 rounded-lg bg-surface border border-line p-6 text-sm text-muted">
+            {leistung && (
+              <p className="mt-12 text-lg">
+                Mehr dazu in unserer Leistung{" "}
+                <Link href={`/leistungen/${leistung.slug}`} className="font-semibold text-brand underline underline-offset-4 decoration-accent">{leistung.titel}</Link>
+                {" "}oder direkt im{" "}
+                <Link href="/funnel" className="font-semibold text-brand underline underline-offset-4 decoration-accent">kostenlosen Erstgespräch</Link>.
+              </p>
+            )}
+
+            <aside className="mt-8 rounded-lg bg-surface border border-line p-6 text-sm text-muted">
               <p><strong className="text-ink">Hinweis:</strong> Dieser Beitrag dient der allgemeinen Information, gibt den Stand {i.stand} wieder und ersetzt keine individuelle Beratung.{i.keineAnlageberatung && " Er stellt keine Finanz-, Anlage-, Steuer- oder Rechtsberatung dar und enthält keine Empfehlung für bestimmte Produkte oder Renditeaussagen. Wertentwicklungen sind nicht vorhersehbar, Kapital kann verloren gehen."}</p>
             </aside>
           </div>

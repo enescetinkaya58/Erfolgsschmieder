@@ -1,6 +1,10 @@
 export type Insight = {
   slug: string;
   titel: string;
+  /** Kurztitel für Suchergebnisse (ohne Markenzusatz) */
+  seoTitel: string;
+  /** Slug der passenden Leistungsseite für interne Verlinkung */
+  leistung: string;
   thema: "Vermögen" | "Leistung" | "Führung" | "Entscheidungen";
   teaser: string;
   /** Stand-Hinweis, bei Änderungen am Text aktualisieren */
@@ -14,6 +18,8 @@ export type Insight = {
 export const INSIGHTS: Insight[] = [
   {
     slug: "vermoegen-aufbauen-mit-ueberblick",
+    seoTitel: "Vermögen aufbauen: erst der Überblick",
+    leistung: "solar-versicherung-immobilien",
     titel: "Vermögen aufbauen beginnt mit einem Überblick",
     thema: "Vermögen",
     teaser: "Bevor es um Anlageformen geht, lohnt sich eine nüchterne Bestandsaufnahme: Was ist da, was geht monatlich raus, was soll das Geld leisten?",
@@ -56,6 +62,8 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "leistung-nachhaltig-entwickeln",
+    seoTitel: "Leistung nachhaltig entwickeln",
+    leistung: "coaching-und-mentoring",
     titel: "Leistung nachhaltig entwickeln: Rhythmus statt Dauerhochdruck",
     thema: "Leistung",
     teaser: "Dauerhafte Spitzenleistung entsteht selten durch noch mehr Einsatz, sondern durch klare Prioritäten, Erholung und regelmäßige Rückmeldung.",
@@ -92,6 +100,8 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "fuehrung-im-mittelstand-delegieren",
+    seoTitel: "Delegieren als Führungskraft",
+    leistung: "coaching-und-mentoring",
     titel: "Führung im Mittelstand: Delegieren, ohne die Kontrolle zu verlieren",
     thema: "Führung",
     teaser: "Wenn ohne die Inhaberin oder den Inhaber nichts läuft, fehlt selten Motivation im Team, sondern Klarheit über Verantwortung und Entscheidungsspielraum.",
@@ -132,6 +142,8 @@ export const INSIGHTS: Insight[] = [
   },
   {
     slug: "bessere-entscheidungen-unter-unsicherheit",
+    seoTitel: "Entscheidungen unter Unsicherheit",
+    leistung: "strategieberatung",
     titel: "Bessere Entscheidungen unter Unsicherheit: ein einfaches Raster",
     thema: "Entscheidungen",
     teaser: "Nicht jede Entscheidung braucht mehr Daten. Oft hilft es mehr, Annahmen offenzulegen und zu klären, wie umkehrbar der Schritt ist.",
@@ -166,6 +178,90 @@ export const INSIGHTS: Insight[] = [
         h: "Entscheidungen festhalten",
         p: [
           "Ein kurzes Protokoll mit Datum, Optionen, Annahmen und erwarteter Wirkung hilft später beim Lernen. Wer nach einigen Monaten nachliest, erkennt, welche Annahmen sich bestätigt haben und wo das eigene Urteil systematisch zu optimistisch oder zu vorsichtig war.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "prozesse-digitalisieren-im-mittelstand",
+    seoTitel: "Prozesse digitalisieren im Mittelstand",
+    leistung: "prozesse-und-digitalisierung",
+    titel: "Prozesse digitalisieren im Mittelstand: erst ordnen, dann Tools wählen",
+    thema: "Führung",
+    teaser: "Digitalisierung scheitert selten an der Technik, häufiger an unklaren Abläufen. Wer zuerst Prozesse klärt, wählt Werkzeuge gezielter.",
+    stand: "Dezember 2026",
+    datum: "2026-12-02",
+    abschnitte: [
+      {
+        h: "Ein Werkzeug löst keinen unklaren Ablauf",
+        p: [
+          "Wenn Übergaben unklar sind und Zuständigkeiten wechseln, überträgt eine neue Software das Durcheinander nur in ein anderes System. Deshalb lohnt es sich, vor der Auswahl von Werkzeugen zu beschreiben, wie Arbeit heute tatsächlich fließt.",
+        ],
+      },
+      {
+        h: "Den Ist-Zustand gemeinsam aufnehmen",
+        p: [
+          "Am besten gelingt das mit den Beteiligten selbst: Wer macht was, womit, wann und für wen? Schon eine einfache Skizze mit den wichtigsten Schritten zeigt, wo Informationen doppelt erfasst werden, wo Medienbrüche entstehen und wo Arbeit liegen bleibt.",
+        ],
+      },
+      {
+        h: "Engpässe vor Komfort",
+        p: [
+          "Nicht jeder Ablauf muss digitalisiert werden. Sinnvoll ist, mit den Stellen zu beginnen, an denen heute am meisten Zeit verloren geht oder am häufigsten Fehler entstehen. Kleine, sichtbare Verbesserungen schaffen Vertrauen im Team und Erfahrung für größere Schritte.",
+        ],
+      },
+      {
+        h: "Anforderungen formulieren, dann Werkzeuge vergleichen",
+        p: [
+          "Erst wenn klar ist, was ein Werkzeug leisten muss, lassen sich Angebote sinnvoll vergleichen: Welche Daten müssen fließen, wer arbeitet damit, wie fügt es sich in vorhandene Systeme ein, und was passiert mit den Daten, wenn man den Anbieter wechselt?",
+        ],
+      },
+      {
+        h: "Einführung ist Teamarbeit",
+        p: [
+          "Neue Abläufe setzen sich durch, wenn die Menschen, die damit arbeiten, früh einbezogen werden, eine klare Ansprechperson haben und Verantwortlichkeiten dokumentiert sind. Planen Sie Zeit für Einarbeitung und eine Überprüfung nach den ersten Wochen ein.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "unternehmensnachfolge-frueh-planen",
+    seoTitel: "Unternehmensnachfolge früh planen",
+    leistung: "strategieberatung",
+    titel: "Unternehmensnachfolge früh planen: ein Fahrplan in fünf Schritten",
+    thema: "Entscheidungen",
+    teaser: "Eine Nachfolge braucht Zeit. Wer früh klärt, was übergeben werden soll und an wen, behält Handlungsspielraum.",
+    stand: "Dezember 2026",
+    datum: "2026-12-02",
+    abschnitte: [
+      {
+        h: "Warum früh beginnen",
+        p: [
+          "Eine Übergabe betrifft Eigentum, Führung, Kundenbeziehungen und oft auch die private Vorsorge. Diese Themen lassen sich nicht kurzfristig ordnen. Wer rechtzeitig anfängt, kann Alternativen prüfen, statt unter Zeitdruck zu entscheiden.",
+        ],
+      },
+      {
+        h: "Schritt 1: Ziele klären",
+        p: [
+          "Soll das Unternehmen in der Familie bleiben, an Mitarbeitende, an einen externen Käufer oder in eine andere Struktur übergehen? Ebenso gehört dazu, welche Rolle die bisherige Führung künftig noch spielen möchte und wie die eigene Absicherung aussehen soll.",
+        ],
+      },
+      {
+        h: "Schritt 2: Das Unternehmen übergabefähig machen",
+        p: [
+          "Ein Betrieb, der ohne die Inhaberin oder den Inhaber läuft, ist leichter zu übergeben. Dafür helfen klare Zuständigkeiten, dokumentierte Abläufe und eine zweite Führungsebene. Auch saubere Zahlen und Verträge gehören zur Vorbereitung.",
+        ],
+      },
+      {
+        h: "Schritt 3: Nachfolgerin oder Nachfolger finden und einarbeiten",
+        p: [
+          "Fachliche Eignung ist nur ein Teil der Antwort. Entscheidend sind auch Motivation, Passung zur Unternehmenskultur und die Bereitschaft, Verantwortung zu übernehmen. Eine Einarbeitungsphase mit klar verteilten Rollen reduziert Risiken auf beiden Seiten.",
+        ],
+      },
+      {
+        h: "Schritt 4 und 5: Rechtliches und Finanzielles abstimmen, Übergabe gestalten",
+        p: [
+          "Gesellschaftsrechtliche, steuerliche und finanzielle Fragen gehören in die Hände von Fachleuten, etwa Steuerberatung und Rechtsberatung. Eine gute Beratung hilft dabei, die Fragen in eine sinnvolle Reihenfolge zu bringen und die Übergabe so zu planen, dass Kunden, Team und Geschäftspartner informiert und mitgenommen werden.",
         ],
       },
     ],

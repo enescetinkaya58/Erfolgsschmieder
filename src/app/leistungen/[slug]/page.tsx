@@ -7,6 +7,8 @@ import PageHero from "@/components/PageHero";
 import JsonLd from "@/components/JsonLd";
 import { Button } from "@/components/Bausteine";
 import { CheckIcon } from "@/components/icons";
+import Breadcrumbs from "@/components/Breadcrumbs";
+import { INSIGHTS } from "@/lib/insights";
 import { LEISTUNGEN, SITE, pageMeta } from "@/lib/site";
 
 const ZUSAMMENARBEIT = [
@@ -27,13 +29,14 @@ export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const l = LEISTUNGEN.find((x) => x.slug === slug);
   if (!l) return {};
-  return pageMeta({ title: l.titel, description: `${l.kurz} ${l.ergebnis}.`, path: `/leistungen/${l.slug}`, image: l.bild });
+  return pageMeta({ title: l.meta.titel, description: l.meta.beschreibung, path: `/leistungen/${l.slug}`, image: l.bild });
 }
 
 export default async function LeistungSeite({ params }: Props) {
   const { slug } = await params;
   const l = LEISTUNGEN.find((x) => x.slug === slug);
   if (!l) notFound();
+  const passende = INSIGHTS.filter((i) => i.leistung === l.slug);
   const andere = LEISTUNGEN.filter((x) => x.slug !== l.slug).slice(0, 3);
 
   return (
@@ -44,6 +47,7 @@ export default async function LeistungSeite({ params }: Props) {
           "@type": "Service",
           name: l.titel,
           description: l.kurz,
+          serviceType: l.titel,
           url: `${SITE.url}/leistungen/${l.slug}`,
           provider: { "@id": `${SITE.url}/#organisation` },
           areaServed: "DE",
@@ -54,6 +58,9 @@ export default async function LeistungSeite({ params }: Props) {
         <PageHero label="Leistung" title={l.titel} text={l.intro} image={l.bild} alt={l.alt}>
           <Button dark>Kostenloses Erstgespräch sichern</Button>
         </PageHero>
+        <div className="wrap py-5 border-b border-line">
+          <Breadcrumbs pfad={[{ name: "Leistungen", href: "/leistungen" }, { name: l.titel, href: `/leistungen/${l.slug}` }]} />
+        </div>
 
         <section className="py-24 bg-white">
           <div className="wrap max-w-5xl grid md:grid-cols-2 gap-14">
@@ -110,6 +117,24 @@ export default async function LeistungSeite({ params }: Props) {
             </ul>
           </div>
         </section>
+
+        {passende.length > 0 && (
+          <section className="py-20 bg-surface">
+            <div className="wrap max-w-5xl">
+              <h2 className="text-3xl text-brand">Passende Insights</h2>
+              <ul className="mt-6 grid sm:grid-cols-2 gap-4">
+                {passende.map((i) => (
+                  <li key={i.slug}>
+                    <Link href={`/insights/${i.slug}`} className="block h-full rounded-lg border border-line bg-white p-5 hover:border-accent transition-colors">
+                      <span className="eyebrow">{i.thema}</span>
+                      <span className="mt-3 block serif text-2xl text-brand leading-snug">{i.titel}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
 
         <section className="py-20 bg-white">
           <div className="wrap max-w-5xl">

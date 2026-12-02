@@ -53,8 +53,10 @@ html { scroll-behavior: smooth; }
 
 /* Dezente Bewegung: nur ohne reduced-motion */
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+/* Hero-Text: nicht ganz ausblenden, damit der erste Inhalt (LCP) sofort sichtbar ist */
+@keyframes rise-hero { from { opacity: .6; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .rise { animation: rise .8s cubic-bezier(.22,1,.36,1) both; }
+  .rise { animation: rise-hero .6s cubic-bezier(.22,1,.36,1) both; }
   .rise-2 { animation-delay: .12s; } .rise-3 { animation-delay: .24s; } .rise-4 { animation-delay: .36s; }
   @supports (animation-timeline: view()) {
     .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }

@@ -20,7 +20,7 @@ export default function PageHero({
 }) {
   return (
     <section className="on-dark relative isolate overflow-hidden bg-brand-dark pt-[4.5rem]">
-      <Image src={image} alt={alt} fill priority={priority} sizes="100vw" className="object-cover -z-20" />
+      <Image src={image} alt={alt} fill preload={priority} fetchPriority="high" sizes="100vw" className="object-cover -z-20" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-dark via-brand-dark/90 to-brand-dark/45" />
       <Orbit className="absolute -right-40 -top-24 -z-10 w-[40rem] opacity-70 hidden lg:block" />
       <div className="wrap py-20 lg:py-32">

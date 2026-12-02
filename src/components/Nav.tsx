@@ -20,7 +20,7 @@ export default function Nav() {
       <nav aria-label="Hauptnavigation" className="wrap">
         <div className="flex items-center justify-between h-[4.5rem]">
           <Link href="/" aria-label={`${SITE.name} Startseite`} onClick={close}>
-            <BrandLogo variant="dark" height={44} />
+            <BrandLogo variant="dark" height={44} priority />
           </Link>
 
           <ul className="hidden lg:flex items-center gap-8">

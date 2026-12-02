@@ -10,11 +10,11 @@ const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} – Beratung für Unternehmer und Mittelstand`,
+    default: `${SITE.name} | Beratung & Coaching Berlin`,
     template: `%s | ${SITE.name}`,
   },
   description:
-    "360°-Beratung für mittelständische Unternehmen. Strategie, Vertrieb, Prozesse und Coaching – aus Berlin.",
+    "Unternehmensberatung und Coaching in Berlin für den Mittelstand: Strategie, Vertrieb, Prozesse und Führung. Jetzt kostenloses Erstgespräch sichern.",
   openGraph: { siteName: SITE.name, locale: "de_DE", type: "website", images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: SITE.name }] },
 };
 
@@ -51,6 +51,7 @@ export default function RootLayout({
     <html lang="de" className={`${grotesk.variable} ${newsreader.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col">
         <JsonLd data={orgLd} />
+        <JsonLd data={{ "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#website`, url: SITE.url, name: SITE.name, inLanguage: "de-DE", publisher: { "@id": `${SITE.url}/#organisation` } }} />
         {children}
       </body>
     </html>

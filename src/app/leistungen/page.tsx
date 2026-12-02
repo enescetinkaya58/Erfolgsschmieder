@@ -7,7 +7,7 @@ import { pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Leistungen",
-  description: "Strategieberatung, Vertrieb, Prozesse, Existenzgründung, Coaching sowie Solar, Versicherung und Immobilien: die Leistungen von 360 Wealth & Performance, Berlin.",
+  description: "Strategieberatung, Vertrieb, Prozesse, Existenzgründung, Coaching sowie Solar, Versicherung und Immobilien: Beratung für Unternehmer aus Berlin.",
   path: "/leistungen",
   image: "/bilder/strategie.webp",
 });

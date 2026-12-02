@@ -81,6 +81,8 @@ export type Leistung = {
   fuer: string[];
   inhalte: string[];
   ablauf: string[];
+  /** Suchergebnis-Titel (ohne Markenzusatz) und Beschreibung, siehe docs/KEYWORDS.md */
+  meta: { titel: string; beschreibung: string };
 };
 
 export const LEISTUNGEN: Leistung[] = [
@@ -111,6 +113,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Fahrplan mit klaren Meilensteinen und Verantwortlichkeiten",
       "Begleitung der Umsetzung mit regelmäßigen Check-ins",
     ],
+    meta: {
+      titel: "Strategieberatung Mittelstand Berlin",
+      beschreibung:
+        "Strategieberatung für Unternehmer in Berlin: Geschäftsmodell analysieren, Wachstumshebel finden, Nachfolge und Neuausrichtung mit klarer Roadmap planen.",
+    },
   },
   {
     slug: "vertrieb-und-skalierung",
@@ -138,6 +145,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Einführung im Team und Anpassung an Ihren Alltag",
       "Messen, nachschärfen, skalieren",
     ],
+    meta: {
+      titel: "Vertriebsberatung für Unternehmer",
+      beschreibung:
+        "Vertriebsberatung und Skalierung für den Mittelstand: Kundengewinnung, Vertriebsprozess und Marketing aufbauen, damit neue Kunden planbar entstehen.",
+    },
   },
   {
     slug: "prozesse-und-digitalisierung",
@@ -166,6 +178,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Neue Abläufe und Tools einführen",
       "Verantwortlichkeiten festlegen und dokumentieren",
     ],
+    meta: {
+      titel: "Prozessoptimierung im Mittelstand",
+      beschreibung:
+        "Prozessoptimierung und Digitalisierung im Mittelstand: Abläufe ordnen, Doppelarbeit abbauen, passende Tools einführen und Zuständigkeiten klären.",
+    },
   },
   {
     slug: "existenzgruendung",
@@ -193,6 +210,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Plan für Finanzierung und Start",
       "Begleitung durch die ersten Schritte",
     ],
+    meta: {
+      titel: "Existenzgründungsberatung Berlin",
+      beschreibung:
+        "Existenzgründungsberatung in Berlin: Geschäftsidee schärfen, Businessplan und Finanzierung vorbereiten und die ersten Schritte gemeinsam gehen.",
+    },
   },
   {
     slug: "coaching-und-mentoring",
@@ -220,6 +242,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Konkrete Aufgaben für den Führungsalltag",
       "Rückblick und Anpassung der Ziele",
     ],
+    meta: {
+      titel: "Business Coaching Berlin",
+      beschreibung:
+        "Business Coaching und Mentoring für Unternehmer und Führungskräfte in Berlin: Klarheit, Führung und Entscheidungsstärke in regelmäßigen Einzelgesprächen.",
+    },
   },
   {
     slug: "solar-versicherung-immobilien",
@@ -246,6 +273,11 @@ export const LEISTUNGEN: Leistung[] = [
       "Einordnung der Optionen mit Vor- und Nachteilen",
       "Empfehlung und Umsetzungsplan",
     ],
+    meta: {
+      titel: "Solar, Versicherung & Immobilien",
+      beschreibung:
+        "Beratung zu Photovoltaik, Versicherungsstrategie und Immobilien für Unternehmer: Investitionen, Absicherung und Energie zusammen betrachten.",
+    },
   },
 ];
 
@@ -294,6 +326,14 @@ export const FAQS = [
     a: "Das hängt von Ausgangslage und Thema ab. Unser Ziel ist, früh sichtbare Quick Wins zu erreichen und gleichzeitig langfristige Strukturen aufzubauen. Im Erstgespräch geben wir Ihnen dazu eine ehrliche Einschätzung.",
   },
   {
+    q: "Was kostet eine Zusammenarbeit?",
+    a: "Das hängt vom Umfang des Projekts ab. Im kostenlosen Erstgespräch klären wir Ziel und Aufwand und besprechen dort auch die Kosten, bevor Sie sich für etwas entscheiden.",
+  },
+  {
+    q: "Was ist der Unterschied zwischen Beratung und Coaching?",
+    a: "Beratung bringt Fachwissen und Konzepte ein und setzt gemeinsam mit Ihnen um. Coaching begleitet Sie bei Ihrer eigenen Führungs- und Entscheidungsarbeit, ohne Lösungen vorzugeben. Beides lässt sich kombinieren, wenn es zu Ihrer Situation passt.",
+  },
+  {
     q: "Was genau passiert im Erstgespräch?",
     a: "Sie füllen zunächst unseren kurzen Fragebogen aus, damit wir uns vorbereiten können. Im Gespräch (rund 15 Minuten) analysieren wir Ihre Situation, benennen die größten Hebel und sagen Ihnen ehrlich, ob und wie wir helfen können.",
   },
@@ -327,10 +367,12 @@ export function pageMeta(o: {
   description: string;
   path: string;
   image?: string;
+  /** Titel ohne Markenzusatz verwenden */
+  absolute?: boolean;
 }): Metadata {
   const image = o.image ?? OG_IMAGE;
   return {
-    title: o.title,
+    title: o.absolute ? { absolute: o.title } : o.title,
     description: o.description,
     alternates: { canonical: o.path },
     openGraph: {

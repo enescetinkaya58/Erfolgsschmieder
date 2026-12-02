@@ -7,7 +7,7 @@ import { PRINZIPIEN, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Vorgehen",
-  description: "So arbeiten wir: kostenloses Erstgespräch, individuelle Strategie, gemeinsame Umsetzung mit regelmäßigen Check-ins.",
+  description: "So arbeiten wir: kostenloses Erstgespräch, individuelle Strategie und gemeinsame Umsetzung mit klaren Meilensteinen und regelmäßigen Check-ins.",
   path: "/vorgehen",
   image: "/bilder/vertrieb.webp",
 });
