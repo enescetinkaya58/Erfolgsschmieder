@@ -14,11 +14,11 @@ Stand: 2. Dezember 2026. Methode: Websuche (Suchergebnis-Zusammenfassungen), kei
 
 ## Umsetzung auf der 360-Seite
 
-- **Startseiten-Dramaturgie:** Hero (Nutzenversprechen) → Kundenlogos → Haltung → Problembild → Leistungen → Vorgehen → Raumfoto → Stimmen → Team → Insights → FAQ → Einladung zum Erstgespräch.
-- **Navigation:** Leistungen, Vorgehen, Referenzen, Insights, Team, Kontakt; ein CTA "Erstgespräch" in Kopfzeile, Abschnittsenden und Fußbereich.
+- **Startseiten-Dramaturgie:** Hero (Nutzenversprechen) → Haltung → Problembild → Leistungen → Vorgehen → Raumfoto → Team → Insights → FAQ → Einladung zum Erstgespräch.
+- **Navigation:** Leistungen, Vorgehen, Insights, Team, Kontakt; ein CTA "Erstgespräch" in Kopfzeile, Abschnittsenden und Fußbereich.
 - **Leistungsseiten:** für wen, woran wir arbeiten, Ablauf, Ergebnis und Zusammenarbeit (Start, projektbasiert, begleitet), ohne Zahlen.
 - **Insights:** vier sachliche Beiträge mit Stand-Hinweis, bei Vermögensthemen Hinweis "keine Finanz-/Anlageberatung".
-- **Referenzen:** Logos, anonymisierte Stimmen, Fallstudien-Vorlage ohne erfundene Inhalte (siehe `docs/REFERENZEN-INTERVIEW.md`).
+- **Referenzen:** Entfallen vorerst, da die 360 i. G. noch keine Kunden hat. Fallstudien-Vorlage liegt bereit (siehe `docs/REFERENZEN-INTERVIEW.md`).
 - **Team:** zwei Partner mit Rolle, Kurzprofil und Themenfeldern.
 - **Kontakt:** Anschrift, Anfahrt, Termine nach Vereinbarung.
 

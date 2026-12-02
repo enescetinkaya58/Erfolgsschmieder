@@ -8,9 +8,9 @@ export default function TeamFounder() {
     <section id="team" className="py-24 lg:py-32 bg-surface">
       <div className="wrap">
         <Heading
-          label="Partner und Founder"
-          title={`Die Menschen hinter ${SITE.name}`}
-          text="Zwei Partner, die gemeinsam Verantwortung tragen: persönlich erreichbar, direkt und auf Augenhöhe."
+          label="Team"
+          title="Zwei Partner, die Verantwortung tragen"
+          text="Persönlich erreichbar, direkt und auf Augenhöhe."
         />
 
         <div className="mt-20 space-y-24">

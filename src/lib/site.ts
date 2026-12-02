@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 export const OPEN = "[noch offen]";
+/** Zugesagter Eintrag, der nach Vergabe ergänzt wird: sperrt den Build nicht, wird aber nie in Strukturdaten ausgegeben. */
+export const PENDING = "wird nach Vergabe ergänzt";
 /** true, solange ein Rechtsfeld noch nicht eingetragen ist. */
 export const isOpen = (v: string) => v.includes(OPEN);
 
@@ -16,14 +18,14 @@ export const SITE = {
   tel: "030 7095 7015", // bisherige Nummer, bleibt vorerst
   telHref: "tel:03070957015",
   email: "info@erfolgsschmieder.de", // bleibt unverändert
-  firma: "360 Wealth & Performance GmbH i. G.", // in Gründung, "i. G." entfällt nach Handelsregister-Eintragung
+  firma: "360 Wealth & Performance GmbH i. G.", // in Gründung, "i. G." entfällt nach Handelsregister-Eintragung
   strasse: "Provinzstraße 40a",
   plz: "13409",
   ort: "Berlin",
   vertretung: "Enes Cetinkaya und Jerome Deres, jeweils Geschäftsführer und vertretungsberechtigt",
   registergericht: "noch nicht eingetragen (Gesellschaft in Gründung)",
   registernummer: "wird nach der Eintragung ergänzt",
-  ustId: "DE348809822", // unverändert von der CTN, laut Enes; mit Anwalt/Steuerberater bestätigen, falls "i. G." zutrifft
+  ustId: "wird nach Vergabe ergänzt", // die USt-ID DE348809822 gehört der CTN, nicht der 360 i. G.
   aufsicht: "Die Tätigkeit der Gesellschaft (Beratung und Coaching) ist nicht erlaubnispflichtig. Eine Aufsichtsbehörde besteht nicht.",
   inhaltlichVerantwortlich: "Enes Cetinkaya, Provinzstraße 40a, 13409 Berlin",
 };
@@ -36,7 +38,6 @@ export const OG_IMAGE = "/og-360.jpg";
 export const NAV = [
   { href: "/leistungen", label: "Leistungen" },
   { href: "/vorgehen", label: "Vorgehen" },
-  { href: "/referenzen", label: "Referenzen" },
   { href: "/insights", label: "Insights" },
   { href: "/ueber-uns", label: "Team" },
   { href: "/kontakt", label: "Kontakt" },
@@ -49,12 +50,12 @@ export const PERSONEN = [
     rolle: "Partner, Founder & CEO",
     bild: "/bilder/gruender.webp",
     alt: "E. Cetinkaya, Partner, Founder und CEO von 360 Wealth & Performance",
-    kurz: "Seit 2017 unternehmerisch in Berlin aktiv, mit Erfahrung in Beratung, Versicherung, Immobilien und erneuerbaren Energien.",
+    kurz: "Begleitet Unternehmer bei Strategie, Vertrieb, Prozessen und Skalierung.",
     text: [
-      "Seit 2017 ist E. Cetinkaya als Unternehmer in Berlin aktiv. Mit der CTN GmbH entstand ein Unternehmen, das in den Bereichen Unternehmensberatung, Versicherung, Immobilien und erneuerbare Energien tätig ist.",
-      "Die Überzeugung hinter 360 Wealth & Performance: Unternehmer brauchen keine Berichte, die in der Schublade verschwinden, sondern jemanden, der mit anpackt, die Sprache des Mittelstands spricht und Ergebnisse liefert.",
+      "E. Cetinkaya begleitet Unternehmer bei Strategie, Vertrieb, Prozessen und Skalierung.",
+      "Die Überzeugung hinter 360 Wealth & Performance: Unternehmer brauchen keine Berichte, die in der Schublade verschwinden, sondern jemanden, der mit anpackt, die Sprache des Mittelstands spricht und auf Ergebnisse achtet.",
     ],
-    felder: ["Strategie und Vertrieb", "Prozesse und Skalierung", "Photovoltaik, Versicherung und Immobilien"],
+    felder: ["Strategie und Vertrieb", "Prozesse und Skalierung", "Investitionsentscheidungen"],
   },
   {
     name: "Jerome Deres",
@@ -256,7 +257,7 @@ export const LEISTUNGEN: Leistung[] = [
     bild: "/bilder/solar.webp",
     alt: "Solarmodule auf einem Berliner Dach bei Sonnenuntergang",
     intro:
-      "Unser Gründer E. Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahren in der Versicherungsvermittlung. Davon profitieren Sie, wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen.",
+      "Wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen, lohnt sich ein gemeinsamer Blick. Wir ordnen Ihre Optionen und bereiten Entscheidungen vor, die über das Tagesgeschäft hinausgehen.",
     fuer: [
       "Unternehmer mit Investitionsentscheidungen jenseits des Tagesgeschäfts",
       "Betriebe, die ihre Versicherungsstrategie prüfen wollen",
@@ -319,7 +320,7 @@ export const FAQS = [
   },
   {
     q: "Für wen ist 360 Wealth & Performance geeignet?",
-    a: "Für mittelständische Unternehmer und Geschäftsführer, die wachsen wollen, aber das Gefühl haben, auf der Stelle zu treten. Erfahrung haben wir unter anderem in Gastronomie, Dienstleistung und Energiebranche.",
+    a: "Für mittelständische Unternehmer und Geschäftsführer, die wachsen wollen, aber das Gefühl haben, auf der Stelle zu treten. Branchenübergreifend, im Mittelstand und in der Selbstständigkeit.",
   },
   {
     q: "Wie schnell sehe ich Ergebnisse?",
@@ -342,24 +343,13 @@ export const FAQS = [
     a: "Nein. Wir arbeiten auf Basis klar definierter Projekte mit Meilensteinen. Ob daraus eine längere Zusammenarbeit wird, entscheiden Sie.",
   },
   {
-    q: "Sie bieten auch Versicherung und Solar an. Ist das seriös?",
-    a: "Unser Gründer E. Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahren in der Versicherungsvermittlung. Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts.",
+    q: "Beraten Sie auch zu Solar, Versicherung und Immobilien?",
+    a: "Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts. Welche Fragen wir selbst beantworten und wo wir an passende Fachleute verweisen, klären wir im Erstgespräch.",
   },
   {
     q: "Was passiert mit meinen Angaben im Fragebogen?",
     a: "Ihre Angaben verwenden wir ausschließlich, um uns auf das Erstgespräch vorzubereiten und Sie zu kontaktieren. Details stehen in unserer Datenschutzerklärung.",
   },
-];
-
-export const BRANCHEN_KUNDEN = [
-  { name: "Emsal Gastro", logo: "/images/Emsalgastro Logo.png" },
-  { name: "Hasir Nollendorfplatz", logo: "/images/Hasir nollendorfplatz logo.png" },
-  { name: "Beef & Grill Club by Hasir", logo: "/images/Beef and grill club by hasir logo.jpg" },
-  { name: "Pascarella", logo: "/images/Pascarella Schlüter str logo.jpg" },
-  { name: "Solar Star GmbH", logo: "/images/cropped-Solar_Star_GmbH-logo.webp" },
-  { name: "Fitomat", logo: "/images/fitomat logo.png" },
-  { name: "Star Tours", logo: "/images/star-tours-logo.png" },
-  { name: "Cizgi Rent a Car", logo: "/images/cizgi-logo.webp" },
 ];
 
 export function pageMeta(o: {

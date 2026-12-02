@@ -8,7 +8,7 @@ import { FAQS, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Häufige Fragen",
-  description: "Antworten auf die häufigsten Fragen zum kostenlosen Erstgespräch, zum Vorgehen und zur Zusammenarbeit mit 360 Wealth & Performance.",
+  description: "Antworten auf die häufigsten Fragen zum kostenlosen Erstgespräch, zum Vorgehen und zu den Kosten bei 360 Wealth & Performance.",
   path: "/faq",
   image: "/bilder/fenster.webp",
 });

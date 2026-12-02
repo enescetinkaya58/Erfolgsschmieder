@@ -19,7 +19,7 @@ export default function Problem() {
   return (
     <section className="py-24 lg:py-32 bg-white">
       <div className="wrap">
-        <Heading label="Hand aufs Herz" title="Kommt Ihnen das bekannt vor?" text="Die meisten Unternehmer, die zu uns kommen, stecken in mindestens zwei dieser Situationen fest." />
+        <Heading label="Hand aufs Herz" title="Kommt Ihnen das bekannt vor?" text="Viele Unternehmer erkennen sich in mindestens zwei dieser Situationen wieder." />
 
         <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-line border border-line rounded-lg overflow-hidden">
           {problems.map((x) => (

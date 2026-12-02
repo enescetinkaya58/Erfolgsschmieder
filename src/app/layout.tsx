@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Hanken_Grotesk, Newsreader } from "next/font/google";
 import "./globals.css";
 import JsonLd from "@/components/JsonLd";
-import { OG_IMAGE, SITE, isOpen } from "@/lib/site";
+import { OG_IMAGE, PENDING, SITE, isOpen } from "@/lib/site";
 
 const grotesk = Hanken_Grotesk({ variable: "--font-grotesk", subsets: ["latin"], display: "swap" });
 const newsreader = Newsreader({ variable: "--font-newsreader", subsets: ["latin"], display: "swap", style: ["normal", "italic"] });
@@ -31,7 +31,7 @@ const orgLd = {
   telephone: "+49 30 70957015",
   email: SITE.email,
   // Rechtsdaten nur ausgeben, wenn in site.ts eingetragen (nie Platzhalter in strukturierte Daten)
-  ...(isOpen(SITE.ustId) ? {} : { vatID: SITE.ustId }),
+  ...(isOpen(SITE.ustId) || SITE.ustId === PENDING ? {} : { vatID: SITE.ustId }),
   ...(isOpen(SITE.strasse) || isOpen(SITE.plz) || isOpen(SITE.ort)
     ? {}
     : { address: { "@type": "PostalAddress", streetAddress: SITE.strasse, postalCode: SITE.plz, addressLocality: SITE.ort, addressCountry: "DE" } }),

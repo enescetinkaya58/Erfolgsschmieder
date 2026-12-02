@@ -5,9 +5,8 @@ import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
 import Problem from "@/components/Problem";
 import Orbit from "@/components/Orbit";
-import Referenzen from "@/components/Referenzen";
 import { InsightListe } from "@/components/InsightKarten";
-import { Button, FaqListe, Heading, LeistungenGrid, Logos, Schritte } from "@/components/Bausteine";
+import { Button, FaqListe, Heading, LeistungenGrid, Schritte } from "@/components/Bausteine";
 import { PERSONEN, PRINZIPIEN, SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -40,13 +39,6 @@ export default function Home() {
               <Link href="/leistungen" className="text-white font-semibold underline underline-offset-4 decoration-accent-light px-2 py-2">Leistungen ansehen</Link>
             </div>
             <p className="rise rise-4 mt-6 text-sm text-soft">Unverbindlich · Kostenlos · Dauert nur 15 Minuten</p>
-          </div>
-        </section>
-
-        <section className="py-16 bg-white border-b border-line" aria-label="Kunden">
-          <div className="wrap">
-            <p className="text-center text-xs font-semibold uppercase tracking-[0.16em] text-muted mb-9">Vertrauen von Hasir, Emsal und mehr</p>
-            <Logos />
           </div>
         </section>
 
@@ -94,8 +86,6 @@ export default function Home() {
             <p className="reveal serif text-3xl lg:text-4xl text-white max-w-2xl leading-tight">Beratung in Berlin-Reinickendorf. Termine nach Vereinbarung.</p>
           </div>
         </section>
-
-        <Referenzen />
 
         <section className="py-24 lg:py-32 bg-white">
           <div className="wrap">

@@ -2,6 +2,8 @@
 
 Stand: 2. Dezember 2026, geprüft gegen den lokalen Produktionsbuild (`npm run build && npm start`, Port 3360), nicht gegen eine Vercel-Vorschau. Werkzeuge: Lighthouse (mobil: Standard-Drosselung, desktop: Preset), axe-core 4 (WCAG 2.0/2.1 A und AA plus Best Practice, Viewport 390 und 1440 px), eigener Crawler (Status, Titel, Beschreibung, Canonical, JSON-LD), headless Chrome (Fokusreihenfolge, Funnel-Durchlauf), curl (API).
 
+> Hinweis: Die Messwerte beziehen sich auf den Stand vor dem Entfernen der Referenzen-Seite, der Kundenlogos und Zitate (360 ist i. G.). `/referenzen` leitet seitdem auf `/vorgehen` um; Seitenzahlen (23 Seiten, 22 Sitemap-URLs) sind entsprechend um eins niedriger.
+
 ## 1. Test vorher
 
 | Seite | Lighthouse mobil (Perf/A11y/BP/SEO) | LCP mobil (simuliert) | Lighthouse desktop |

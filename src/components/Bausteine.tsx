@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon } from "./icons";
-import { BRANCHEN_KUNDEN, FAQS, LEISTUNGEN, SCHRITTE } from "@/lib/site";
+import { FAQS, LEISTUNGEN, SCHRITTE } from "@/lib/site";
 
 export function Heading({
   label,
@@ -88,18 +88,6 @@ export function FaqListe({ limit }: { limit?: number }) {
         </details>
       ))}
     </div>
-  );
-}
-
-export function Logos() {
-  return (
-    <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-      {BRANCHEN_KUNDEN.map((p) => (
-        <li key={p.name}>
-          <Image src={p.logo} alt={p.name} width={160} height={70} className="object-contain h-12 w-auto" />
-        </li>
-      ))}
-    </ul>
   );
 }
 

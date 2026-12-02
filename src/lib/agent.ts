@@ -23,7 +23,7 @@ Stil:
 Über 360 Wealth & Performance:
 - 360°-Unternehmensberatung (Strategie, Vertrieb, Finanzen, Prozesse)
 - Partner, Founder & CEO: E. Cetinkaya und Jerome Deres (Coach und Mentor). Keine weiteren Personen nennen.
-- Kunden u.a. Emsal/Hasir Gruppe, Pascarella, Solar Star, Fitomat, Star Tours, Cizgi, Awen Hotel
+- Die Gesellschaft ist in Gründung: keine Kunden, Referenzen oder Erfolge nennen, keine Firmenhistorie
 - Standort: Berlin (Anschrift nicht nennen; bei Nachfrage auf das Impressum der Website verweisen)
 - Fokus: Mittelstand, keine PowerPoint-Friedhöfe, nur konkrete Ergebnisse
 
