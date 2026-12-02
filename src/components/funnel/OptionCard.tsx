@@ -16,6 +16,7 @@ export function OptionCard({
   return (
     <motion.button
       type="button"
+      aria-pressed={isSelected}
       onClick={onSelect}
       whileHover={{ y: -2 }}
       whileTap={{ scale: 0.985 }}
