@@ -41,7 +41,7 @@ const esc = (v: unknown) =>
 const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
 const str = (v: unknown, max: number) => (typeof v === "string" && v.length <= max ? v.trim() : null);
 
-// Eingaben prüfen: ohne gültige Mailadresse und Grenzen darf niemand über dieses Formular Mails in Enes' Namen auslösen.
+// Eingaben prüfen: ohne gültige Mailadresse und Grenzen darf niemand über dieses Formular Mails in Namen der Geschäftsführung auslösen.
 function validate(body: unknown) {
   const b = body as { answers?: unknown; contact?: Record<string, unknown>; path?: unknown; consent?: { given_at?: unknown } } | null;
   if (!b || typeof b !== "object" || !b.contact || typeof b.contact !== "object") return null;
@@ -114,7 +114,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Interner Fehler" }, { status: 500 });
     }
 
-    // 2. Admin-Benachrichtigung an Enes
+    // 2. Admin-Benachrichtigung an das Team
     const answersHtml = Object.entries(answers)
       .filter(([key]) => !key.startsWith("_"))
       .map(
@@ -195,7 +195,7 @@ export async function POST(req: Request) {
       `;
 
       const { data: sendResult, error: sendError } = await getResend().emails.send({
-        from: "Enes Cetinkaya <enes@erfolgsschmieder.de>",
+        from: "E. Cetinkaya <enes@erfolgsschmieder.de>",
         to: [contact.email],
         replyTo: "info@erfolgsschmieder.de",
         subject: agentResponse.subject,

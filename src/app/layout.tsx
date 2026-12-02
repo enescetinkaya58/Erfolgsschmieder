@@ -35,7 +35,10 @@ const orgLd = {
   ...(isOpen(SITE.strasse) || isOpen(SITE.plz) || isOpen(SITE.ort)
     ? {}
     : { address: { "@type": "PostalAddress", streetAddress: SITE.strasse, postalCode: SITE.plz, addressLocality: SITE.ort, addressCountry: "DE" } }),
-  founder: { "@type": "Person", name: "Enes Cetinkaya" },
+  founder: [
+    { "@type": "Person", name: "E. Cetinkaya", jobTitle: "Partner, Founder & CEO" },
+    { "@type": "Person", name: "Jerome Deres", jobTitle: "Partner, Founder & CEO" },
+  ],
   areaServed: "DE",
 };
 

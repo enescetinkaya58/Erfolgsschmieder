@@ -30,6 +30,7 @@ export default function Footer() {
               {NAV.map((n) => (
                 <li key={n.href}><Link href={n.href} className={lk}>{n.label}</Link></li>
               ))}
+              <li><Link href="/faq" className={lk}>FAQ</Link></li>
               <li><Link href="/funnel" className={lk}>Erstgespräch sichern</Link></li>
             </ul>
           </div>
@@ -44,7 +45,7 @@ export default function Footer() {
         </div>
         <div className="mt-16 pt-6 border-t border-white/15 flex flex-col md:flex-row gap-3 md:items-center md:justify-between text-xs">
           <p>© {new Date().getFullYear()} {SITE.firma}. Alle Rechte vorbehalten.</p>
-          <p>Die Bilder auf dieser Seite sind KI-generierte Illustrationen.</p>
+          <p>Stadt- und Leistungsbilder sind KI-generierte Illustrationen. Fotos der Büroräume sind eigene Aufnahmen.</p>
           <p className="flex gap-5">
             <Link href="/impressum" className="hover:text-white">Impressum</Link>
             <Link href="/datenschutz" className="hover:text-white">Datenschutz</Link>

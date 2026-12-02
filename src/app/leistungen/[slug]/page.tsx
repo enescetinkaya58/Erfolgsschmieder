@@ -9,6 +9,12 @@ import { Button } from "@/components/Bausteine";
 import { CheckIcon } from "@/components/icons";
 import { LEISTUNGEN, SITE, pageMeta } from "@/lib/site";
 
+const ZUSAMMENARBEIT = [
+  ["Start", "Kostenloses Erstgespräch von rund 15 Minuten, unverbindlich und ohne Verkaufsdruck."],
+  ["Projektbasiert", "Klar definierte Projekte mit Meilensteinen. Ob daraus mehr wird, entscheiden Sie."],
+  ["Begleitet", "Regelmäßige Check-ins zeigen den Fortschritt, bis die Ergebnisse tragen."],
+];
+
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
@@ -88,6 +94,20 @@ export default async function LeistungSeite({ params }: Props) {
               ))}
             </ol>
             <p className="mt-8 text-lg font-semibold text-brand">Ergebnis: {l.ergebnis}.</p>
+          </div>
+        </section>
+
+        <section className="py-24 bg-white">
+          <div className="wrap max-w-5xl">
+            <h2 className="text-3xl lg:text-4xl text-brand">So arbeiten wir zusammen</h2>
+            <ul className="mt-8 grid md:grid-cols-3 gap-5">
+              {ZUSAMMENARBEIT.map(([t, d]) => (
+                <li key={t} className="rounded-lg border border-line p-6">
+                  <p className="serif text-2xl text-brand">{t}</p>
+                  <p className="mt-2 text-muted">{d}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

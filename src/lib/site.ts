@@ -17,9 +17,9 @@ export const SITE = {
   telHref: "tel:03070957015",
   email: "info@erfolgsschmieder.de", // bleibt unverändert
   firma: "360 Wealth & Performance GmbH",
-  strasse: OPEN,
-  plz: OPEN,
-  ort: OPEN,
+  strasse: "Provinzstraße 40a",
+  plz: "13409",
+  ort: "Berlin",
   vertretung: OPEN, // Vertretungsberechtigte(r) Geschäftsführer
   registergericht: OPEN,
   registernummer: OPEN,
@@ -31,15 +31,43 @@ export const SITE = {
 /** Anschrift als Zeilen, z. B. für Footer und Kontakt. */
 export const adresseZeilen = () => [SITE.firma, SITE.strasse, isOpen(SITE.plz) && isOpen(SITE.ort) ? OPEN : `${SITE.plz} ${SITE.ort}`];
 
-export const OG_IMAGE = "/og-360.png";
+export const OG_IMAGE = "/og-360.jpg";
 
 export const NAV = [
   { href: "/leistungen", label: "Leistungen" },
   { href: "/vorgehen", label: "Vorgehen" },
   { href: "/referenzen", label: "Referenzen" },
-  { href: "/ueber-uns", label: "Über uns" },
-  { href: "/faq", label: "FAQ" },
+  { href: "/insights", label: "Insights" },
+  { href: "/ueber-uns", label: "Team" },
   { href: "/kontakt", label: "Kontakt" },
+];
+
+/** Die zwei Partner (Reihenfolge = Anzeige). Biografien nur aus Belegtem, siehe docs/OFFENE-BELEGE.md. */
+export const PERSONEN = [
+  {
+    name: "E. Cetinkaya",
+    rolle: "Partner, Founder & CEO",
+    bild: "/bilder/gruender.webp",
+    alt: "E. Cetinkaya, Partner, Founder und CEO von 360 Wealth & Performance",
+    kurz: "Seit 2017 unternehmerisch in Berlin aktiv, mit Erfahrung in Beratung, Versicherung, Immobilien und erneuerbaren Energien.",
+    text: [
+      "Seit 2017 ist E. Cetinkaya als Unternehmer in Berlin aktiv. Mit der CTN GmbH entstand ein Unternehmen, das in den Bereichen Unternehmensberatung, Versicherung, Immobilien und erneuerbare Energien tätig ist.",
+      "Die Überzeugung hinter 360 Wealth & Performance: Unternehmer brauchen keine Berichte, die in der Schublade verschwinden, sondern jemanden, der mit anpackt, die Sprache des Mittelstands spricht und Ergebnisse liefert.",
+    ],
+    felder: ["Strategie und Vertrieb", "Prozesse und Skalierung", "Photovoltaik, Versicherung und Immobilien"],
+  },
+  {
+    name: "Jerome Deres",
+    rolle: "Partner, Founder & CEO",
+    bild: "/images/team-jerome.jpg",
+    alt: "Jerome Deres, Partner, Founder und CEO von 360 Wealth & Performance",
+    kurz: "Coach und Mentor mit Leidenschaft für Entwicklung und Leistung.",
+    text: [
+      "Jerome Deres arbeitet als Coach und Mentor mit Menschen und Teams. Sein Schwerpunkt liegt auf Klarheit, Führung und Skalierung.",
+      "Er begleitet Unternehmer und Führungskräfte dabei, Leistung nachhaltig zu entwickeln: mit klaren Prioritäten, belastbaren Entscheidungen und einer Selbstführung, die im Alltag trägt.",
+    ],
+    felder: ["Coaching und Mentoring", "Führung und Selbstführung", "Leistung und Teamentwicklung"],
+  },
 ];
 
 export type Leistung = {
@@ -116,8 +144,8 @@ export const LEISTUNGEN: Leistung[] = [
     titel: "Prozesse & Digitalisierung",
     kurz: "Weniger Reibungsverluste: klare Übergaben, passende Tools und weniger manuelle Arbeit im Alltag.",
     ergebnis: "Prozesse, die ohne Sie laufen",
-    bild: "/bilder/buero.webp",
-    alt: "Heller Beratungsraum in einem Berliner Altbau mit Holztisch",
+    bild: "/buero/loft-seite.webp",
+    alt: "Blick in ein Loft-Büro mit Stahlträgern, Holzdecke, Galerie und ovalem Besprechungstisch",
     intro:
       "Wenn ohne Sie nichts läuft, liegt das selten am Team, sondern an fehlender Struktur. Wir ordnen Abläufe und Zuständigkeiten, damit Ihr Unternehmen auch ohne Dauerpräsenz funktioniert.",
     fuer: [
@@ -157,7 +185,7 @@ export const LEISTUNGEN: Leistung[] = [
       "Konzeptschärfung und Geschäftsmodell",
       "Businessplan",
       "Finanzierung als Teil der Beratung",
-      "Steuerliche Fragen der Gründung mit unserer Steuerberaterin",
+      "Steuerliche Fragen der Gründung",
     ],
     ablauf: [
       "Standortbestimmung: Wo stehen Sie mit Ihrer Idee?",
@@ -169,7 +197,7 @@ export const LEISTUNGEN: Leistung[] = [
   {
     slug: "coaching-und-mentoring",
     titel: "Coaching & Mentoring",
-    kurz: "Unser Business Master Coach arbeitet direkt mit Ihnen an Ihrer Führungskompetenz.",
+    kurz: "Jerome Deres arbeitet als Coach und Mentor direkt mit Ihnen an Ihrer Führungskompetenz.",
     ergebnis: "Souveräne Führung, klare Entscheidungen",
     bild: "/bilder/coaching.webp",
     alt: "Zwei Ledersessel in einem ruhigen Raum mit hohen Fenstern",
@@ -201,7 +229,7 @@ export const LEISTUNGEN: Leistung[] = [
     bild: "/bilder/solar.webp",
     alt: "Solarmodule auf einem Berliner Dach bei Sonnenuntergang",
     intro:
-      "Unser Geschäftsführer ist Sachverständiger für Photovoltaik und Stromspeicher und erfahrener Versicherungsmakler. Davon profitieren Sie, wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen.",
+      "Unser Gründer E. Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahren in der Versicherungsvermittlung. Davon profitieren Sie, wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen.",
     fuer: [
       "Unternehmer mit Investitionsentscheidungen jenseits des Tagesgeschäfts",
       "Betriebe, die ihre Versicherungsstrategie prüfen wollen",
@@ -242,6 +270,12 @@ export const SCHRITTE = [
   },
 ];
 
+export const PRINZIPIEN = [
+  ["Mit anpacken", "Wir übergeben keinen Bericht und verschwinden. Wir setzen gemeinsam mit Ihnen um."],
+  ["Messbar", "Jedes Projekt hat klare Meilensteine, an denen Sie Fortschritt ablesen können."],
+  ["Ohne Zwang", "Wir arbeiten projektbasiert. Ob daraus mehr wird, entscheiden Sie."],
+];
+
 export const FAQS = [
   {
     q: "Was kostet das Erstgespräch?",
@@ -269,7 +303,7 @@ export const FAQS = [
   },
   {
     q: "Sie bieten auch Versicherung und Solar an. Ist das seriös?",
-    a: "Unser Geschäftsführer Enes Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahrener Versicherungsmakler. Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts.",
+    a: "Unser Gründer E. Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahren in der Versicherungsvermittlung. Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts.",
   },
   {
     q: "Was passiert mit meinen Angaben im Fragebogen?",
