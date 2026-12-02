@@ -7,7 +7,7 @@ import { SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Kontakt",
-  description: "Kontakt zur CTN Schmiede Berlin: Telefon 030 1210 8372, E-Mail oder direkt das kostenlose Erstgespräch sichern.",
+  description: "Kontakt zur CTN Schmiede Berlin: Telefon 030 7095 7015, E-Mail oder direkt das kostenlose Erstgespräch sichern.",
   path: "/kontakt",
   image: "/bilder/fenster.webp",
 });
