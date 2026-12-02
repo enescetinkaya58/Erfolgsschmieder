@@ -1,11 +1,14 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { pageMeta } from "@/lib/site";
+
+export const metadata = pageMeta({ title: "Impressum", description: "Impressum der CTN Immobilien und Versicherung GmbH, Berlin.", path: "/impressum" });
 
 export default function Impressum() {
   return (
     <>
       <Nav />
-      <main className="pt-32 pb-20 bg-white">
+      <main id="inhalt" className="pt-32 pb-20 bg-white">
         <div className="max-w-3xl mx-auto px-6 lg:px-8">
           <h1 className="font-serif text-4xl font-bold text-brand-dark mb-10">
             Impressum
