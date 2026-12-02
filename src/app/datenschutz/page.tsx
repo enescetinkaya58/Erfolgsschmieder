@@ -44,9 +44,9 @@ export default function Datenschutz() {
                 <br />
                 Enes Cetinkaya (Geschäftsführer)
                 <br />
-                Frohnauer Str. 3
+                Spielhagenstraße 7
                 <br />
-                13467 Berlin, Deutschland
+                10585 Berlin, Deutschland
                 <br />
 Telefon: 030 1210 8372
                 <br />

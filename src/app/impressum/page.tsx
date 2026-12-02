@@ -19,9 +19,9 @@ export default function Impressum() {
               <p>
                 CTN Immobilien und Versicherung GmbH
                 <br />
-                Frohnauer Str. 3
+                Spielhagenstraße 7
                 <br />
-                13467 Berlin, Deutschland
+                10585 Berlin, Deutschland
               </p>
               <p>
                 <strong>Vertreten durch:</strong>
@@ -71,9 +71,9 @@ export default function Impressum() {
               <p>
                 Enes Cetinkaya
                 <br />
-                Frohnauer Str. 3
+                Spielhagenstraße 7
                 <br />
-                13467 Berlin, Deutschland
+                10585 Berlin, Deutschland
               </p>
             </section>
 
