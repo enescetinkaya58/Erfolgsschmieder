@@ -16,13 +16,13 @@ export const SITE = {
   tel: "030 7095 7015", // bisherige Nummer, bleibt vorerst
   telHref: "tel:03070957015",
   email: "info@erfolgsschmieder.de", // bleibt unverändert
-  firma: "360 Wealth & Performance GmbH",
+  firma: "360 Wealth & Performance GmbH i. G.", // in Gründung, "i. G." entfällt nach Handelsregister-Eintragung
   strasse: "Provinzstraße 40a",
   plz: "13409",
   ort: "Berlin",
-  vertretung: OPEN, // Vertretungsberechtigte(r) Geschäftsführer
-  registergericht: OPEN,
-  registernummer: OPEN,
+  vertretung: "Enes Cetinkaya und Jerome Deres, jeweils Geschäftsführer und vertretungsberechtigt",
+  registergericht: "noch nicht eingetragen (Gesellschaft in Gründung)",
+  registernummer: "wird nach der Eintragung ergänzt",
   ustId: OPEN,
   aufsicht: OPEN, // Aufsichtsbehörde / Erlaubnisse / berufsrechtliche Angaben
   inhaltlichVerantwortlich: OPEN, // Name und Anschrift nach § 18 Abs. 2 MStV
