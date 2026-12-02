@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 
 export const OPEN = "[noch offen]";
-/** Zugesagter Eintrag, der nach Vergabe ergänzt wird: sperrt den Build nicht, wird aber nie in Strukturdaten ausgegeben. */
-export const PENDING = "wird nach Vergabe ergänzt";
 /** true, solange ein Rechtsfeld noch nicht eingetragen ist. */
 export const isOpen = (v: string) => v.includes(OPEN);
 
@@ -18,14 +16,15 @@ export const SITE = {
   tel: "030 7095 7015", // bisherige Nummer, bleibt vorerst
   telHref: "tel:03070957015",
   email: "info@erfolgsschmieder.de", // bleibt unverändert
-  firma: "360 Wealth & Performance GmbH i. G.", // in Gründung, "i. G." entfällt nach Handelsregister-Eintragung
+  firma: "360 Wealth & Performance GmbH",
+  bisher: "CTN Immobilien und Versicherung GmbH", // Umfirmierung derselben Gesellschaft; Hinweis nur in Rechtstexten und Strukturdaten
   strasse: "Provinzstraße 40a",
   plz: "13409",
   ort: "Berlin",
   vertretung: "Enes Cetinkaya und Jerome Deres, jeweils Geschäftsführer und vertretungsberechtigt",
-  registergericht: "noch nicht eingetragen (Gesellschaft in Gründung)",
-  registernummer: "wird nach der Eintragung ergänzt",
-  ustId: "wird nach Vergabe ergänzt", // die USt-ID DE348809822 gehört der CTN, nicht der 360 i. G.
+  registergericht: "Amtsgericht Charlottenburg (Berlin)",
+  registernummer: "HRB 235172 B",
+  ustId: "DE348809822",
   aufsicht: "Die Tätigkeit der Gesellschaft (Beratung und Coaching) ist nicht erlaubnispflichtig. Eine Aufsichtsbehörde besteht nicht.",
   inhaltlichVerantwortlich: "Enes Cetinkaya, Provinzstraße 40a, 13409 Berlin",
 };
@@ -50,12 +49,12 @@ export const PERSONEN = [
     rolle: "Partner, Founder & CEO",
     bild: "/bilder/gruender.webp",
     alt: "E. Cetinkaya, Partner, Founder und CEO von 360 Wealth & Performance",
-    kurz: "Begleitet Unternehmer bei Strategie, Vertrieb, Prozessen und Skalierung.",
+    kurz: "Seit 2017 unternehmerisch in Berlin aktiv, mit Erfahrung in Beratung, Versicherung, Immobilien und erneuerbaren Energien.",
     text: [
-      "E. Cetinkaya begleitet Unternehmer bei Strategie, Vertrieb, Prozessen und Skalierung.",
+      "Seit 2017 ist E. Cetinkaya als Unternehmer in Berlin aktiv. 2021 wurde die Gesellschaft gegründet, die heute als 360 Wealth & Performance GmbH firmiert (bisher: CTN Immobilien und Versicherung GmbH) und in den Bereichen Unternehmensberatung, Versicherung, Immobilien und erneuerbare Energien tätig ist.",
       "Die Überzeugung hinter 360 Wealth & Performance: Unternehmer brauchen keine Berichte, die in der Schublade verschwinden, sondern jemanden, der mit anpackt, die Sprache des Mittelstands spricht und auf Ergebnisse achtet.",
     ],
-    felder: ["Strategie und Vertrieb", "Prozesse und Skalierung", "Investitionsentscheidungen"],
+    felder: ["Strategie und Vertrieb", "Prozesse und Skalierung", "Photovoltaik, Versicherung und Immobilien"],
   },
   {
     name: "Jerome Deres",
@@ -257,7 +256,7 @@ export const LEISTUNGEN: Leistung[] = [
     bild: "/bilder/solar.webp",
     alt: "Solarmodule auf einem Berliner Dach bei Sonnenuntergang",
     intro:
-      "Wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen, lohnt sich ein gemeinsamer Blick. Wir ordnen Ihre Optionen und bereiten Entscheidungen vor, die über das Tagesgeschäft hinausgehen.",
+      "Unser Gründer E. Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahren in der Versicherungsvermittlung. Davon profitieren Sie, wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen.",
     fuer: [
       "Unternehmer mit Investitionsentscheidungen jenseits des Tagesgeschäfts",
       "Betriebe, die ihre Versicherungsstrategie prüfen wollen",
@@ -343,8 +342,8 @@ export const FAQS = [
     a: "Nein. Wir arbeiten auf Basis klar definierter Projekte mit Meilensteinen. Ob daraus eine längere Zusammenarbeit wird, entscheiden Sie.",
   },
   {
-    q: "Beraten Sie auch zu Solar, Versicherung und Immobilien?",
-    a: "Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts. Welche Fragen wir selbst beantworten und wo wir an passende Fachleute verweisen, klären wir im Erstgespräch.",
+    q: "Sie bieten auch Versicherung und Solar an. Ist das seriös?",
+    a: "Unser Gründer E. Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahren in der Versicherungsvermittlung. Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts.",
   },
   {
     q: "Was passiert mit meinen Angaben im Fragebogen?",

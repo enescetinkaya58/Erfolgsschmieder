@@ -1,5 +1,5 @@
 // Bricht den Produktionsbuild ab, solange in src/lib/site.ts noch Rechtsdaten offen sind.
-// Gesperrt wird nur bei Feldern mit dem Platzhalter OPEN ("[noch offen]"); Einträge wie "wird nach Vergabe ergänzt" (z. B. ustId) sperren nicht.
+// Gesperrt wird nur bei Feldern mit dem Platzhalter OPEN ("[noch offen]").
 // Vorschau-Builds (nicht VERCEL_ENV=production) laufen weiter, offene Felder sind dort sichtbar markiert.
 import { readFileSync } from "node:fs";
 

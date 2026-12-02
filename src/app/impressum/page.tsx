@@ -23,6 +23,8 @@ export default function Impressum() {
               <p>
                 {SITE.firma}
                 <br />
+                (bisher: {SITE.bisher})
+                <br />
                 <Rechtswert v={SITE.strasse} />
                 <br />
                 <Rechtswert v={SITE.plz} /> <Rechtswert v={SITE.ort} />

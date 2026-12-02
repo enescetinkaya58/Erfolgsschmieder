@@ -46,6 +46,8 @@ export default function Datenschutz() {
               <p>
                 {SITE.firma}
                 <br />
+                (bisher: {SITE.bisher})
+                <br />
                 Vertreten durch: <Rechtswert v={SITE.vertretung} />
                 <br />
                 <Rechtswert v={SITE.strasse} />
@@ -145,6 +147,8 @@ export default function Datenschutz() {
               <p>Die verantwortliche Stelle für die Datenverarbeitung ist:</p>
               <p>
                 {SITE.firma}
+                <br />
+                (bisher: {SITE.bisher})
                 <br />
                 Vertreten durch: <Rechtswert v={SITE.vertretung} />
                 <br />

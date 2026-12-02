@@ -1,5 +1,5 @@
 // Vorlage für Fallstudien nach dem Muster Ausgangslage, Aufgabe, Vorgehen, Ergebnis.
-// Aktuell nicht eingebunden und ohne Beispieldaten: Die 360 Wealth & Performance GmbH i. G. hat noch keine Projekte zu zeigen. Einbinden (z. B. Seite /referenzen), sobald echte Fallstudien mit Freigabe vorliegen (docs/REFERENZEN-INTERVIEW.md).
+// Aktuell nicht eingebunden und ohne Beispieldaten: Es liegen noch keine Freigaben für Referenzen vor. Einbinden (z. B. Seite /referenzen), sobald echte Fallstudien mit Freigabe vorliegen (docs/REFERENZEN-INTERVIEW.md).
 export type FallstudieDaten = {
   titel: string;
   branche: string;

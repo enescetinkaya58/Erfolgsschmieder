@@ -23,7 +23,7 @@ Stil:
 Über 360 Wealth & Performance:
 - 360°-Unternehmensberatung (Strategie, Vertrieb, Finanzen, Prozesse)
 - Partner, Founder & CEO: E. Cetinkaya und Jerome Deres (Coach und Mentor). Keine weiteren Personen nennen.
-- Die Gesellschaft ist in Gründung: keine Kunden, Referenzen oder Erfolge nennen, keine Firmenhistorie
+- Keine Kunden, Referenzen oder Erfolge nennen (dafür liegen keine Freigaben vor)
 - Standort: Berlin (Anschrift nicht nennen; bei Nachfrage auf das Impressum der Website verweisen)
 - Fokus: Mittelstand, keine PowerPoint-Friedhöfe, nur konkrete Ergebnisse
 
