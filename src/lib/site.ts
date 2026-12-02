@@ -3,8 +3,8 @@ import type { Metadata } from "next";
 export const SITE = {
   name: "CTN Schmiede",
   url: "https://erfolgsschmieder.de",
-  tel: "030 1210 8372",
-  telHref: "tel:03012108372",
+  tel: "030 7095 7015",
+  telHref: "tel:03070957015",
   email: "info@erfolgsschmieder.de",
   firma: "CTN Immobilien und Versicherung GmbH",
   strasse: "Spielhagenstraße 7",

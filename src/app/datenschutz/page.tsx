@@ -51,7 +51,7 @@ export default function Datenschutz() {
                 <br />
                 10585 Berlin, Deutschland
                 <br />
-Telefon: 030 1210 8372
+Telefon: 030 7095 7015
                 <br />
                 E-Mail: info@erfolgsschmieder.de
               </p>
@@ -149,7 +149,7 @@ Telefon: 030 1210 8372
                 <br />
                 Berlin, Deutschland
                 <br />
-Telefon: 030 1210 8372
+Telefon: 030 7095 7015
                 <br />
                 E-Mail: info@erfolgsschmieder.de
               </p>

@@ -37,7 +37,7 @@ const orgLd = {
   logo: `${SITE.url}/ctn-schmiede-logo.svg`,
   image: `${SITE.url}/bilder/hero.webp`,
   description: "360°-Unternehmensberatung für den deutschen Mittelstand aus Berlin.",
-  telephone: "+49 30 12108372",
+  telephone: "+49 30 70957015",
   email: SITE.email,
   vatID: "DE348809822",
   address: {
