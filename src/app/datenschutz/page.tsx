@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Rechtswert from "@/components/Rechtswert";
 import { SITE, pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "Datenschutzerklärung", description: "Datenschutzerklärung der 360 Wealth & Performance GmbH, Berlin: Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.", path: "/datenschutz" });
+export const metadata = pageMeta({ title: "Datenschutzerklärung", description: "Datenschutzerklärung von 360 Wealth & Performance, Berlin: Informationen zur Verarbeitung personenbezogener Daten auf dieser Website.", path: "/datenschutz" });
 
 export default function Datenschutz() {
   return (
@@ -46,7 +46,8 @@ export default function Datenschutz() {
               <p>
                 {SITE.firma}
                 <br />
-                (bisher: {SITE.bisher})
+                <br />
+                <span className="text-sm">{SITE.firmaZusatz}</span>
                 <br />
                 Vertreten durch: <Rechtswert v={SITE.vertretung} />
                 <br />
@@ -148,7 +149,8 @@ export default function Datenschutz() {
               <p>
                 {SITE.firma}
                 <br />
-                (bisher: {SITE.bisher})
+                <br />
+                <span className="text-sm">{SITE.firmaZusatz}</span>
                 <br />
                 Vertreten durch: <Rechtswert v={SITE.vertretung} />
                 <br />

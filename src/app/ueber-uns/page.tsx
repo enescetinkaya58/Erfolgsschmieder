@@ -4,7 +4,7 @@ import CTA from "@/components/CTA";
 import PageHero from "@/components/PageHero";
 import TeamFounder from "@/components/TeamFounder";
 import JsonLd from "@/components/JsonLd";
-import { PERSONEN, SITE, pageMeta } from "@/lib/site";
+import { FOTOS_FREIGEGEBEN, PERSONEN, SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Team",
@@ -21,7 +21,7 @@ export default function UeberUns() {
           "@context": "https://schema.org",
           "@type": "AboutPage",
           url: `${SITE.url}/ueber-uns`,
-          mainEntity: PERSONEN.map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.rolle, image: `${SITE.url}${p.bild}`, description: p.kurz, worksFor: { "@id": `${SITE.url}/#organisation` } })),
+          mainEntity: PERSONEN.map((p) => ({ "@type": "Person", name: p.name, jobTitle: p.rolle, ...(FOTOS_FREIGEGEBEN ? { image: `${SITE.url}${p.bild}` } : {}), description: p.kurz, worksFor: { "@id": `${SITE.url}/#organisation` } })),
         }}
       />
       <Nav />

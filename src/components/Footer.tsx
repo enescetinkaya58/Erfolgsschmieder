@@ -44,7 +44,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="mt-16 pt-6 border-t border-white/15 flex flex-col md:flex-row gap-3 md:items-center md:justify-between text-xs">
-          <p>© {new Date().getFullYear()} {SITE.firma} (bisher: {SITE.bisher}). Alle Rechte vorbehalten.</p>
+          <p>© {new Date().getFullYear()} {SITE.firma}. {SITE.firmaZusatzKurz} Alle Rechte vorbehalten.</p>
           <p>Stadt- und Leistungsbilder sind KI-generierte Illustrationen. Fotos der Büroräume sind eigene Aufnahmen.</p>
           <p className="flex gap-5">
             <Link href="/impressum" className="hover:text-white">Impressum</Link>

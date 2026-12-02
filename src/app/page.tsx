@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import CTA from "@/components/CTA";
 import Problem from "@/components/Problem";
 import Orbit from "@/components/Orbit";
+import Portrait from "@/components/Portrait";
 import { InsightListe } from "@/components/InsightKarten";
 import { Button, FaqListe, Heading, LeistungenGrid, Schritte } from "@/components/Bausteine";
 import { PERSONEN, PRINZIPIEN, SITE, pageMeta } from "@/lib/site";
@@ -93,7 +94,7 @@ export default function Home() {
             <ul className="mt-16 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
               {PERSONEN.map((p) => (
                 <li key={p.name} className="reveal rounded-lg overflow-hidden border border-line bg-white">
-                  <div className="relative aspect-[4/3]"><Image src={p.bild} alt={p.alt} fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-top" /></div>
+                  <div className="relative aspect-[4/3]"><Portrait p={p} sizes="(max-width: 768px) 100vw, 50vw" /></div>
                   <div className="p-7">
                     <h3 className="text-2xl text-brand">{p.name}</h3>
                     <p className="text-sm font-medium text-accent-ink mt-1">{p.rolle}</p>

@@ -24,7 +24,7 @@ const orgLd = {
   "@id": `${SITE.url}/#organisation`,
   name: SITE.name,
   legalName: SITE.firma,
-  alternateName: SITE.bisher,
+  ...(SITE.bisher ? { alternateName: SITE.bisher } : {}),
   url: SITE.url,
   logo: `${SITE.url}/360-logo.svg`,
   image: `${SITE.url}${OG_IMAGE}`,

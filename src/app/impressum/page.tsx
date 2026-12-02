@@ -3,7 +3,7 @@ import Footer from "@/components/Footer";
 import Rechtswert from "@/components/Rechtswert";
 import { SITE, pageMeta } from "@/lib/site";
 
-export const metadata = pageMeta({ title: "Impressum", description: "Impressum der 360 Wealth & Performance GmbH, Provinzstraße 40a, 13409 Berlin: Anbieterkennzeichnung, Kontakt und rechtliche Hinweise.", path: "/impressum" });
+export const metadata = pageMeta({ title: "Impressum", description: "Impressum von 360 Wealth & Performance, Provinzstraße 40a, 13409 Berlin: Anbieterkennzeichnung, Kontakt und rechtliche Hinweise.", path: "/impressum" });
 
 export default function Impressum() {
   return (
@@ -23,7 +23,9 @@ export default function Impressum() {
               <p>
                 {SITE.firma}
                 <br />
-                (bisher: {SITE.bisher})
+                <span className="text-sm">{SITE.firmaZusatz}</span>
+                <br />
+                <strong>Geschäftsanschrift:</strong>
                 <br />
                 <Rechtswert v={SITE.strasse} />
                 <br />

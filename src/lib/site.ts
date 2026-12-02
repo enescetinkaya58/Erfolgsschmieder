@@ -9,6 +9,17 @@ export const isOpen = (v: string) => v.includes(OPEN);
  * Alle Felder mit "[noch offen]" müssen vor dem Livegang ersetzt werden (siehe docs/OFFENE-BELEGE.md).
  * Im Produktionsbuild bricht scripts/check-legal.mjs ab, solange noch ein Platzhalter steht.
  */
+/**
+ * UMSCHALTER FIRMIERUNG: false = rechtlich eingetragen ist noch die CTN Immobilien und Versicherung GmbH,
+ * die Marke "360 Wealth & Performance" ist nur der Auftritt. Nach Eintragung der Umfirmierung auf true setzen
+ * (Impressum, Datenschutz, Footer-Rechtszeile und JSON-LD wechseln automatisch, siehe docs/NACH-DEM-NOTAR.md).
+ */
+export const UMFIRMIERT = false;
+/** false = Portraits der Founder werden nicht gezeigt (Initialen-Platzhalter); true erst mit Einwilligungen und Dateien in public/. */
+export const FOTOS_FREIGEGEBEN = false;
+const FIRMA_ALT = "CTN Immobilien und Versicherung GmbH";
+const FIRMA_NEU = "360 Wealth & Performance GmbH";
+
 export const SITE = {
   name: "360 Wealth & Performance",
   kurz: "360",
@@ -16,8 +27,16 @@ export const SITE = {
   tel: "030 7095 7015", // bisherige Nummer, bleibt vorerst
   telHref: "tel:03070957015",
   email: "info@erfolgsschmieder.de", // bleibt unverändert
-  firma: "360 Wealth & Performance GmbH",
-  bisher: "CTN Immobilien und Versicherung GmbH", // Umfirmierung derselben Gesellschaft; Hinweis nur in Rechtstexten und Strukturdaten
+  /** Eingetragene Firma (Rechtstexte, Footer-Rechtszeile, legalName) */
+  firma: UMFIRMIERT ? FIRMA_NEU : FIRMA_ALT,
+  /** Früherer Name, nur nach der Umfirmierung (alternateName) */
+  bisher: UMFIRMIERT ? FIRMA_ALT : "",
+  /** Erläuternder Zusatz für Impressum und Datenschutz */
+  firmaZusatz: UMFIRMIERT
+    ? "(bisher: " + FIRMA_ALT + ")"
+    : "Die Gesellschaft tritt unter der Marke 360 Wealth & Performance auf. Eine Umfirmierung in " + FIRMA_NEU + " ist in Vorbereitung.",
+  /** Kurzer Zusatz für die Footer-Rechtszeile */
+  firmaZusatzKurz: UMFIRMIERT ? "(bisher: " + FIRMA_ALT + ")" : "Auftritt unter der Marke 360 Wealth & Performance.",
   strasse: "Provinzstraße 40a",
   plz: "13409",
   ort: "Berlin",
@@ -30,7 +49,7 @@ export const SITE = {
 };
 
 /** Anschrift als Zeilen, z. B. für Footer und Kontakt. */
-export const adresseZeilen = () => [SITE.firma, SITE.strasse, isOpen(SITE.plz) && isOpen(SITE.ort) ? OPEN : `${SITE.plz} ${SITE.ort}`];
+export const adresseZeilen = () => [SITE.name, SITE.strasse, isOpen(SITE.plz) && isOpen(SITE.ort) ? OPEN : `${SITE.plz} ${SITE.ort}`];
 
 export const OG_IMAGE = "/og-360.jpg";
 
@@ -47,19 +66,21 @@ export const PERSONEN = [
   {
     name: "E. Cetinkaya",
     rolle: "Partner, Founder & CEO",
-    bild: "/bilder/gruender.webp",
+    initialen: "EC",
+    bild: "/images/portrait-ec.webp",
     alt: "E. Cetinkaya, Partner, Founder und CEO von 360 Wealth & Performance",
-    kurz: "Seit 2017 unternehmerisch in Berlin aktiv, mit Erfahrung in Beratung, Versicherung, Immobilien und erneuerbaren Energien.",
+    kurz: "Begleitet Unternehmer bei Strategie, Vertrieb, Prozessen und Skalierung.",
     text: [
-      "Seit 2017 ist E. Cetinkaya als Unternehmer in Berlin aktiv. 2021 wurde die Gesellschaft gegründet, die heute als 360 Wealth & Performance GmbH firmiert (bisher: CTN Immobilien und Versicherung GmbH) und in den Bereichen Unternehmensberatung, Versicherung, Immobilien und erneuerbare Energien tätig ist.",
+      "E. Cetinkaya begleitet Unternehmer bei Strategie, Vertrieb, Prozessen und Skalierung.",
       "Die Überzeugung hinter 360 Wealth & Performance: Unternehmer brauchen keine Berichte, die in der Schublade verschwinden, sondern jemanden, der mit anpackt, die Sprache des Mittelstands spricht und auf Ergebnisse achtet.",
     ],
-    felder: ["Strategie und Vertrieb", "Prozesse und Skalierung", "Photovoltaik, Versicherung und Immobilien"],
+    felder: ["Strategie und Vertrieb", "Prozesse und Skalierung", "Investitionsentscheidungen"],
   },
   {
     name: "Jerome Deres",
     rolle: "Partner, Founder & CEO",
-    bild: "/images/team-jerome.jpg",
+    initialen: "JD",
+    bild: "/images/portrait-jd.jpg",
     alt: "Jerome Deres, Partner, Founder und CEO von 360 Wealth & Performance",
     kurz: "Coach und Mentor mit Leidenschaft für Entwicklung und Leistung.",
     text: [
@@ -256,7 +277,7 @@ export const LEISTUNGEN: Leistung[] = [
     bild: "/bilder/solar.webp",
     alt: "Solarmodule auf einem Berliner Dach bei Sonnenuntergang",
     intro:
-      "Unser Gründer E. Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahren in der Versicherungsvermittlung. Davon profitieren Sie, wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen.",
+      "Wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen, lohnt sich ein gemeinsamer Blick. Wir ordnen Ihre Optionen und bereiten Entscheidungen vor, die über das Tagesgeschäft hinausgehen.",
     fuer: [
       "Unternehmer mit Investitionsentscheidungen jenseits des Tagesgeschäfts",
       "Betriebe, die ihre Versicherungsstrategie prüfen wollen",
@@ -342,8 +363,8 @@ export const FAQS = [
     a: "Nein. Wir arbeiten auf Basis klar definierter Projekte mit Meilensteinen. Ob daraus eine längere Zusammenarbeit wird, entscheiden Sie.",
   },
   {
-    q: "Sie bieten auch Versicherung und Solar an. Ist das seriös?",
-    a: "Unser Gründer E. Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahren in der Versicherungsvermittlung. Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts.",
+    q: "Beraten Sie auch zu Solar, Versicherung und Immobilien?",
+    a: "Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts. Welche Fragen wir selbst beantworten und wo wir an passende Fachleute verweisen, klären wir im Erstgespräch.",
   },
   {
     q: "Was passiert mit meinen Angaben im Fragebogen?",

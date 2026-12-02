@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Portrait from "./Portrait";
 import { CheckIcon } from "./icons";
 import { Heading } from "./Bausteine";
 import { PERSONEN, SITE } from "@/lib/site";
@@ -17,7 +17,7 @@ export default function TeamFounder() {
           {PERSONEN.map((p, i) => (
             <article key={p.name} className="reveal grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
               <div className={`relative aspect-[4/5] rounded-lg overflow-hidden ${i % 2 ? "lg:order-2" : ""}`}>
-                <Image src={p.bild} alt={p.alt} fill className="object-cover object-top" sizes="(max-width: 1024px) 100vw, 50vw" />
+                <Portrait p={p} sizes="(max-width: 1024px) 100vw, 50vw" />
               </div>
               <div>
                 <p className="eyebrow">{p.rolle}</p>
