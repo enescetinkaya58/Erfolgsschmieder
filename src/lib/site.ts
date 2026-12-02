@@ -23,9 +23,9 @@ export const SITE = {
   vertretung: "Enes Cetinkaya und Jerome Deres, jeweils Geschäftsführer und vertretungsberechtigt",
   registergericht: "noch nicht eingetragen (Gesellschaft in Gründung)",
   registernummer: "wird nach der Eintragung ergänzt",
-  ustId: OPEN,
-  aufsicht: OPEN, // Aufsichtsbehörde / Erlaubnisse / berufsrechtliche Angaben
-  inhaltlichVerantwortlich: OPEN, // Name und Anschrift nach § 18 Abs. 2 MStV
+  ustId: "DE348809822", // unverändert von der CTN, laut Enes; mit Anwalt/Steuerberater bestätigen, falls "i. G." zutrifft
+  aufsicht: "Die Tätigkeit der Gesellschaft (Beratung und Coaching) ist nicht erlaubnispflichtig. Eine Aufsichtsbehörde besteht nicht.",
+  inhaltlichVerantwortlich: "Enes Cetinkaya, Provinzstraße 40a, 13409 Berlin",
 };
 
 /** Anschrift als Zeilen, z. B. für Footer und Kontakt. */

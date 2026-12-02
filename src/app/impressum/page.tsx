@@ -18,7 +18,7 @@ export default function Impressum() {
           <div className="max-w-none text-muted leading-relaxed space-y-8">
             <section>
               <h2 className="text-2xl text-brand mt-8 mb-4">
-                Angaben gemäß § 5 TMG
+                Angaben gemäß § 5 DDG
               </h2>
               <p>
                 {SITE.firma}
@@ -79,7 +79,7 @@ export default function Impressum() {
 
             <section>
               <h2 className="text-2xl text-brand mt-8 mb-4">
-                Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV
+                Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
               </h2>
               <p>
                 <Rechtswert v={SITE.inhaltlichVerantwortlich} />
@@ -97,9 +97,9 @@ export default function Impressum() {
                 Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt.
                 Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte
                 können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter
-                sind wir gemäß § 7 Abs. 1 TMG für eigene Inhalte auf diesen
+                sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen
                 Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8
-                bis 10 TMG sind wir als Diensteanbieter jedoch nicht
+                bis 10 DDG sind wir als Diensteanbieter jedoch nicht
                 verpflichtet, übermittelte oder gespeicherte fremde
                 Informationen zu überwachen.
               </p>
