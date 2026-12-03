@@ -16,7 +16,7 @@ export const isOpen = (v: string) => v.includes(OPEN);
  */
 export const UMFIRMIERT = false;
 /** false = Portraits der Founder werden nicht gezeigt (Initialen-Platzhalter); true erst mit Einwilligungen und Dateien in public/. */
-export const FOTOS_FREIGEGEBEN = false;
+export const FOTOS_FREIGEGEBEN = true;
 const FIRMA_ALT = "CTN Immobilien und Versicherung GmbH";
 const FIRMA_NEU = "360 Wealth & Performance GmbH";
 
@@ -51,11 +51,15 @@ export const SITE = {
 /** Anschrift als Zeilen, z. B. für Footer und Kontakt. */
 export const adresseZeilen = () => [SITE.name, SITE.strasse, isOpen(SITE.plz) && isOpen(SITE.ort) ? OPEN : `${SITE.plz} ${SITE.ort}`];
 
+/** Kundenlogos in dieser Reihenfolge; Dateinamen und Alt-Texte bewusst ohne Firmennamen (Freigaben: docs/OFFENE-BELEGE.md). */
+export const KUNDENLOGOS = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => "/images/kunde-0" + n + ".webp");
+
 export const OG_IMAGE = "/og-360.jpg";
 
 export const NAV = [
   { href: "/leistungen", label: "Leistungen" },
   { href: "/vorgehen", label: "Vorgehen" },
+  { href: "/referenzen", label: "Referenzen" },
   { href: "/insights", label: "Insights" },
   { href: "/ueber-uns", label: "Team" },
   { href: "/kontakt", label: "Kontakt" },
@@ -80,7 +84,7 @@ export const PERSONEN = [
     name: "Jerome Deres",
     rolle: "Partner, Founder & CEO",
     initialen: "JD",
-    bild: "/images/portrait-jd.jpg",
+    bild: "/images/portrait-jd.webp",
     alt: "Jerome Deres, Partner, Founder und CEO von 360 Wealth & Performance",
     kurz: "Coach und Mentor mit Leidenschaft für Entwicklung und Leistung.",
     text: [
@@ -277,7 +281,7 @@ export const LEISTUNGEN: Leistung[] = [
     bild: "/bilder/solar.webp",
     alt: "Solarmodule auf einem Berliner Dach bei Sonnenuntergang",
     intro:
-      "Wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen, lohnt sich ein gemeinsamer Blick. Wir ordnen Ihre Optionen und bereiten Entscheidungen vor, die über das Tagesgeschäft hinausgehen.",
+      "Unser Geschäftsführer ist Sachverständiger für Photovoltaik und Stromspeicher und erfahrener Versicherungsmakler. Davon profitieren Sie, wenn Investitionen, Absicherung und Immobilien zusammen gedacht werden sollen.",
     fuer: [
       "Unternehmer mit Investitionsentscheidungen jenseits des Tagesgeschäfts",
       "Betriebe, die ihre Versicherungsstrategie prüfen wollen",
@@ -363,8 +367,8 @@ export const FAQS = [
     a: "Nein. Wir arbeiten auf Basis klar definierter Projekte mit Meilensteinen. Ob daraus eine längere Zusammenarbeit wird, entscheiden Sie.",
   },
   {
-    q: "Beraten Sie auch zu Solar, Versicherung und Immobilien?",
-    a: "Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts. Welche Fragen wir selbst beantworten und wo wir an passende Fachleute verweisen, klären wir im Erstgespräch.",
+    q: "Sie bieten auch Versicherung und Solar an. Ist das seriös?",
+    a: "Unser Geschäftsführer E. Cetinkaya ist Sachverständiger für Photovoltaik und Stromspeicher und erfahrener Versicherungsmakler. Die 360°-Beratung bedeutet, dass wir Unternehmer ganzheitlich unterstützen, auch bei Investitionsentscheidungen jenseits des Tagesgeschäfts.",
   },
   {
     q: "Was passiert mit meinen Angaben im Fragebogen?",
