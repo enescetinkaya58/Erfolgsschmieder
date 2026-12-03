@@ -7,7 +7,7 @@ import Problem from "@/components/Problem";
 import Orbit from "@/components/Orbit";
 import Portrait from "@/components/Portrait";
 import { InsightListe } from "@/components/InsightKarten";
-import { Button, FaqListe, Heading, LeistungenGrid, Schritte } from "@/components/Bausteine";
+import { Button, FaqListe, Heading, LeistungenGrid, Logos, Schritte } from "@/components/Bausteine";
 import { PERSONEN, PRINZIPIEN, SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
@@ -40,6 +40,12 @@ export default function Home() {
               <Link href="/leistungen" className="text-white font-semibold underline underline-offset-4 decoration-accent-light px-2 py-2">Leistungen ansehen</Link>
             </div>
             <p className="rise rise-4 mt-6 text-sm text-soft">Unverbindlich · Kostenlos · Dauert nur 15 Minuten</p>
+          </div>
+        </section>
+
+        <section className="py-14 bg-white border-b border-line" aria-label="Kundenlogos">
+          <div className="wrap">
+            <Logos />
           </div>
         </section>
 

@@ -24,8 +24,8 @@ Stand: Branch `claude/rebrand-360`. **Marke und Firma sind getrennt:** Als Marke
 - Telefonnummer gehört der Gesellschaft?
 - Impressum und Datenschutz rechtlich gegenlesen.
 
-## 2. Leistungsumfang und Erlaubnisse
-- Qualifikationsaussagen aus main ("Sachverständiger für Photovoltaik und Stromspeicher", Erfahrung in der Versicherungsvermittlung) stehen **nicht** auf der Seite; Beleg fehlt (Zertifikat/Stelle). Die Leistung "Solar, Versicherung & Immobilien" ist neutral beschrieben. Für Versicherungsvermittlung und Anlageberatung sind Erlaubnisse zu prüfen (§ 34d/§ 34f GewO, § 32 KWG); die Aussage "nicht erlaubnispflichtig" im Impressum setzt voraus, dass beides nicht angeboten wird. Die Vermögens-Insights sind allgemeine Information.
+## 2. Leistungsumfang und Solar-Aussagen (Hinweis, kein Blocker)
+- Die Leistung "Solar, Versicherung & Immobilien" steht mit dem früheren Wortlaut wieder auf der Seite (Leistungsseite und FAQ): "Sachverständiger für Photovoltaik und Stromspeicher", "erfahrener Versicherungsmakler". Nur der Vorname in der FAQ ist zu "E. Cetinkaya" gekürzt. **Beleg-Hinweis für Enes:** Zertifikat/Stelle für die Sachverständigen-Aussage; für Versicherungsvermittlung (§ 34d GewO) und Anlageberatung (§ 34f GewO, § 32 KWG) die Erlaubnis der Gesellschaft bereithalten. Die Aussage "nicht erlaubnispflichtig" im Impressum passt nur, solange beides nicht angeboten wird.
 - Der Funnel enthält Branchen-Auswahlfelder (z. B. "Gastronomie & Hotellerie"); das sind keine Aussagen zu Kunden.
 
 ## 3. Personen
@@ -36,15 +36,16 @@ Auf der Seite: "E. Cetinkaya" und "Jerome Deres", beide "Partner, Founder & CEO"
 |---|---|---|
 | E. Cetinkaya: Strategie, Vertrieb, Prozesse, Skalierung, Investitionsentscheidungen | Leistungsangebot der Seite | Bestätigen |
 | Jerome Deres: Coach und Mentor, Schwerpunkt Klarheit, Führung, Skalierung | früherer Seitentext aus main, ohne Titel, Zertifikate, Zahlen | Profil bestätigen |
-| **Portraits** | aus main nach `private/portraits/` verschoben, **nicht auf der Seite** (Initialen-Platzhalter) | Einwilligung beider Personen; Herkunft des Bildes von E. Cetinkaya klären; Rückschaltung in `docs/NACH-DEM-NOTAR.md` |
+| **Portraits** | wieder auf der Seite (`public/images/portrait-ec.webp`, `portrait-jd.webp`, `FOTOS_FREIGEGEBEN = true`) | **Hinweis:** Einwilligung beider Personen bereithalten; Herkunft des Bildes von E. Cetinkaya klären (Foto oder KI-Bild). Ausblenden: `FOTOS_FREIGEGEBEN = false` |
 
 Die Absenderadresse `enes@erfolgsschmieder.de` im Funnel bleibt technisch bestehen, der Anzeigename ist "E. Cetinkaya".
 
-## 4. Referenzen und Kunden: nicht auf der Seite
+## 4. Referenzen, Logos, Zitat (Hinweis, kein Blocker)
 
-Entfernt, weil keine Freigaben vorliegen: Seite `/referenzen` (leitet auf `/vorgehen` um, nicht in Navigation, Sitemap, Footer), Kundenlogos (Dateien gelöscht), Zitate (auch anonymisierte), Kennzahlen, Abschnitt "Stimmen", "Vertrauen von …", Branchen-Erfahrungsaussagen, "Unternehmer, die zu uns kommen". Die Google-Bewertung (5,0) und "8+ Kundenunternehmen" bleiben ebenfalls weg.
-
-Vorbereitet: Fallstudien-Vorlage `src/components/Fallstudie.tsx` (ohne Daten, nicht eingebunden), Leitfaden `docs/REFERENZEN-INTERVIEW.md`. Für jede spätere Nennung nötig: Zustimmung, Logofreigabe, Zitatfreigabe, Ergebnisbeleg; bei nahestehenden Unternehmen offen kennzeichnen. Dann `/referenzen` neu anlegen, Redirect in `next.config.ts` entfernen, Navigation und Sitemap ergänzen.
+Wieder auf der Seite: `/referenzen` (Navigation, Sitemap), Logo-Leiste (Startseite und Referenzen) mit acht Kundenlogos, ein Zitat der Solar Star GmbH mit Nennung (Wortlaut aus dem früheren Stand).
+- **Logos:** Dateien `public/images/kunde-01.webp` bis `kunde-08.webp`, Alt-Text neutral "Logo eines Kunden", keine Firmennamen im sichtbaren Text oder Markup. **Hinweis für Enes:** Logofreigaben der acht Unternehmen bereithalten; bei nahestehenden Unternehmen ggf. offen kennzeichnen.
+- **Solar-Zitat:** Zitatfreigabe der Solar Star GmbH bereithalten.
+- Weiter entfernt bleiben: Kennzahlen, die anonymisierten Zitate anderer Unternehmen, Sterne/Google-Bewertung und alle Firmennamen außer Solar Star. Die Fallstudien-Vorlage `src/components/Fallstudie.tsx` ist weiter nicht eingebunden (`docs/REFERENZEN-INTERVIEW.md`).
 
 ## 5. Büro, Fotos und Anschrift
 - **Offene Fragen:** Coworking-Raum? Gäste- und Kundenempfang vor Ort? Termine nur nach Vereinbarung? Bis zur Klärung steht nur "Beratung in Berlin-Reinickendorf" und "Termine nach Vereinbarung", ohne "Firmensitz" oder "Büro seit".
