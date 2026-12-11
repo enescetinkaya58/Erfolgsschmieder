@@ -40,7 +40,7 @@ export const SITE = {
   strasse: "Provinzstraße 40a",
   plz: "13409",
   ort: "Berlin",
-  vertretung: "Enes Cetinkaya und Jerome Deres, jeweils Geschäftsführer und vertretungsberechtigt",
+  vertretung: "Enes Cetinkaya, Geschäftsführer",
   registergericht: "Amtsgericht Charlottenburg (Berlin)",
   registernummer: "HRB 235172 B",
   ustId: "DE348809822",
@@ -65,7 +65,7 @@ export const NAV = [
   { href: "/kontakt", label: "Kontakt" },
 ];
 
-/** Die zwei Partner (Reihenfolge = Anzeige). Biografien nur aus Belegtem, siehe docs/OFFENE-BELEGE.md. */
+/** Der Partner (Reihenfolge = Anzeige). Biografien nur aus Belegtem, siehe docs/OFFENE-BELEGE.md. */
 export const PERSONEN = [
   {
     name: "E. Cetinkaya",
@@ -79,19 +79,6 @@ export const PERSONEN = [
       "Die Überzeugung hinter 360 Wealth & Performance: Unternehmer brauchen keine Berichte, die in der Schublade verschwinden, sondern jemanden, der mit anpackt, die Sprache des Mittelstands spricht und auf Ergebnisse achtet.",
     ],
     felder: ["Strategie und Vertrieb", "Prozesse und Skalierung", "Investitionsentscheidungen"],
-  },
-  {
-    name: "Jerome Deres",
-    rolle: "Partner, Founder & CEO",
-    initialen: "JD",
-    bild: "/images/portrait-jd.webp",
-    alt: "Jerome Deres, Partner, Founder und CEO von 360 Wealth & Performance",
-    kurz: "Coach und Mentor mit Leidenschaft für Entwicklung und Leistung.",
-    text: [
-      "Jerome Deres arbeitet als Coach und Mentor mit Menschen und Teams. Sein Schwerpunkt liegt auf Klarheit, Führung und Skalierung.",
-      "Er begleitet Unternehmer und Führungskräfte dabei, Leistung nachhaltig zu entwickeln: mit klaren Prioritäten, belastbaren Entscheidungen und einer Selbstführung, die im Alltag trägt.",
-    ],
-    felder: ["Coaching und Mentoring", "Führung und Selbstführung", "Leistung und Teamentwicklung"],
   },
 ];
 
@@ -244,7 +231,7 @@ export const LEISTUNGEN: Leistung[] = [
   {
     slug: "coaching-und-mentoring",
     titel: "Coaching & Mentoring",
-    kurz: "Jerome Deres arbeitet als Coach und Mentor direkt mit Ihnen an Ihrer Führungskompetenz.",
+    kurz: "Im Coaching und Mentoring arbeiten wir direkt mit Ihnen an Ihrer Führungskompetenz.",
     ergebnis: "Souveräne Führung, klare Entscheidungen",
     bild: "/bilder/coaching.webp",
     alt: "Zwei Ledersessel in einem ruhigen Raum mit hohen Fenstern",

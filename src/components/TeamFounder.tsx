@@ -9,7 +9,7 @@ export default function TeamFounder() {
       <div className="wrap">
         <Heading
           label="Team"
-          title="Zwei Partner, die Verantwortung tragen"
+          title="Ein Partner, der Verantwortung trägt"
           text="Persönlich erreichbar, direkt und auf Augenhöhe."
         />
 

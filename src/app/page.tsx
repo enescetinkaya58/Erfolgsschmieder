@@ -96,8 +96,8 @@ export default function Home() {
 
         <section className="py-24 lg:py-32 bg-white">
           <div className="wrap">
-            <Heading label="Team" title="Zwei Partner, die Verantwortung tragen" />
-            <ul className="mt-16 grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+            <Heading label="Team" title="Ein Partner, der Verantwortung trägt" />
+            <ul className="mt-16 grid gap-8 max-w-md mx-auto">
               {PERSONEN.map((p) => (
                 <li key={p.name} className="reveal rounded-lg overflow-hidden border border-line bg-white">
                   <div className="relative aspect-[4/3]"><Portrait p={p} sizes="(max-width: 768px) 100vw, 50vw" /></div>
