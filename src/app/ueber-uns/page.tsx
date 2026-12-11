@@ -8,7 +8,7 @@ import { FOTOS_FREIGEGEBEN, PERSONEN, SITE, pageMeta } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: "Team",
-  description: `Die Partner hinter ${SITE.name}: E. Cetinkaya und Jerome Deres, Partner, Founder und CEO. Persönliche Beratung und Coaching aus Berlin.`,
+  description: `Der Partner hinter ${SITE.name}: E. Cetinkaya, Partner, Founder und CEO. Persönliche Beratung und Coaching aus Berlin.`,
   path: "/ueber-uns",
   image: "/buero/loft-sofa.webp",
 });
@@ -26,7 +26,7 @@ export default function UeberUns() {
       />
       <Nav />
       <main id="inhalt">
-        <PageHero label="Team" title={`Die Menschen hinter ${SITE.name}`} text="Zwei Partner, eine Haltung: Ergebnisse statt Berichte." image="/buero/loft-sofa.webp" alt="Sitzbereich und Galerie in einem Loft-Büro mit Stahlträgern und Holzdecke" />
+        <PageHero label="Team" title={`Die Menschen hinter ${SITE.name}`} text="Eine Haltung: Ergebnisse statt Berichte." image="/buero/loft-sofa.webp" alt="Sitzbereich und Galerie in einem Loft-Büro mit Stahlträgern und Holzdecke" />
         <TeamFounder />
         <CTA />
       </main>
